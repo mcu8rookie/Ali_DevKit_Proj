@@ -75,7 +75,7 @@ void Usr_Delay_Ms(uint32_t ms)
 		if(Flg_EvtMs_1==1)
 		{
 			ms--;
-			Flg_EvtMs_1 = 0;
+			//Flg_EvtMs_1 = 0;
 		}
 	}
 	

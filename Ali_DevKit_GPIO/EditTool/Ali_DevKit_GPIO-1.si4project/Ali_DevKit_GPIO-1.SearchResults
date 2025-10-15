@@ -1,16 +1,14 @@
----- LWBTN_CFG_GET_STATE_MODE Matches (15 in 4 files) ----
-lwbtn.c (D:\ProjectFolder\AliOS_Folder\Ali_DevKit_GPIO\Usr_Code\lwbtn\src\lwbtn) line 37 : #if LWBTN_CFG_GET_STATE_MODE > 2
-lwbtn.c (D:\ProjectFolder\AliOS_Folder\Ali_DevKit_GPIO\Usr_Code\lwbtn\src\lwbtn) line 88 : #if LWBTN_CFG_GET_STATE_MODE == LWBTN_GET_STATE_MODE_CALLBACK
-lwbtn.c (D:\ProjectFolder\AliOS_Folder\Ali_DevKit_GPIO\Usr_Code\lwbtn\src\lwbtn) line 90 : #elif LWBTN_CFG_GET_STATE_MODE == LWBTN_GET_STATE_MODE_MANUAL
-lwbtn.c (D:\ProjectFolder\AliOS_Folder\Ali_DevKit_GPIO\Usr_Code\lwbtn\src\lwbtn) line 92 : #elif LWBTN_CFG_GET_STATE_MODE == LWBTN_GET_STATE_MODE_CALLBACK_OR_MANUAL
-lwbtn_init_ex in lwbtn.c (D:\ProjectFolder\AliOS_Folder\Ali_DevKit_GPIO\Usr_Code\lwbtn\src\lwbtn) : #if LWBTN_CFG_GET_STATE_MODE == LWBTN_GET_STATE_MODE_CALLBACK
-lwbtn_init_ex in lwbtn.c (D:\ProjectFolder\AliOS_Folder\Ali_DevKit_GPIO\Usr_Code\lwbtn\src\lwbtn) : #if LWBTN_CFG_GET_STATE_MODE != LWBTN_GET_STATE_MODE_MANUAL
-lwbtn_set_btn_state in lwbtn.c (D:\ProjectFolder\AliOS_Folder\Ali_DevKit_GPIO\Usr_Code\lwbtn\src\lwbtn) : #if LWBTN_CFG_GET_STATE_MODE != LWBTN_GET_STATE_MODE_CALLBACK
-lwbtn.h (D:\ProjectFolder\AliOS_Folder\Ali_DevKit_GPIO\Usr_Code\lwbtn\src\include\lwbtn) line 111 : #if LWBTN_CFG_GET_STATE_MODE != LWBTN_GET_STATE_MODE_CALLBACK || __DOXYGEN__
-lwbtn.h (D:\ProjectFolder\AliOS_Folder\Ali_DevKit_GPIO\Usr_Code\lwbtn\src\include\lwbtn) line 166 : #if LWBTN_CFG_GET_STATE_MODE != LWBTN_GET_STATE_MODE_MANUAL || __DOXYGEN__
-lwbtn_opt.h (D:\ProjectFolder\AliOS_Folder\Ali_DevKit_GPIO\Usr_Code\lwbtn\src\include\lwbtn) line 338 : #define LWBTN_CFG_GET_STATE_MODE LWBTN_GET_STATE_MODE_MANUAL
-lwbtn_opt.h (D:\ProjectFolder\AliOS_Folder\Ali_DevKit_GPIO\Usr_Code\lwbtn\src\include\lwbtn) line 339 : #ifndef LWBTN_CFG_GET_STATE_MODE
-lwbtn_opt.h (D:\ProjectFolder\AliOS_Folder\Ali_DevKit_GPIO\Usr_Code\lwbtn\src\include\lwbtn) line 340 : #define LWBTN_CFG_GET_STATE_MODE LWBTN_GET_STATE_MODE_CALLBACK
-Usr_Init_Key in Usr_Key.c (D:\ProjectFolder\AliOS_Folder\Ali_DevKit_GPIO\Usr_Code) : 	#if(LWBTN_CFG_GET_STATE_MODE == LWBTN_GET_STATE_MODE_MANUAL)
-Usr_Init_Key in Usr_Key.c (D:\ProjectFolder\AliOS_Folder\Ali_DevKit_GPIO\Usr_Code) : 	#if(LWBTN_CFG_GET_STATE_MODE != LWBTN_GET_STATE_MODE_MANUA)
-Usr_Main_Key in Usr_Key.c (D:\ProjectFolder\AliOS_Folder\Ali_DevKit_GPIO\Usr_Code) : 		#if(LWBTN_CFG_GET_STATE_MODE == LWBTN_GET_STATE_MODE_MANUAL)
+---- __HAL_UART_GET_FLAG Matches (13 in 4 files) ----
+UART_WaitOnFlagUntilTimeout in stm32l4xx_hal_uart.c (D:\ProjectFolder\AliOS_Folder\Ali_DevKit_GPIO\Drivers\STM32L4xx_HAL_Driver\Src) :   while ((__HAL_UART_GET_FLAG(huart, Flag) ? SET : RESET) == Status)
+UART_WaitOnFlagUntilTimeout in stm32l4xx_hal_uart.c (D:\ProjectFolder\AliOS_Folder\Ali_DevKit_GPIO\Drivers\STM32L4xx_HAL_Driver\Src) :         if (__HAL_UART_GET_FLAG(huart, UART_FLAG_ORE) == SET)
+UART_WaitOnFlagUntilTimeout in stm32l4xx_hal_uart.c (D:\ProjectFolder\AliOS_Folder\Ali_DevKit_GPIO\Drivers\STM32L4xx_HAL_Driver\Src) :         if (__HAL_UART_GET_FLAG(huart, UART_FLAG_RTOF) == SET)
+UART_RxISR_8BIT in stm32l4xx_hal_uart.c (D:\ProjectFolder\AliOS_Folder\Ali_DevKit_GPIO\Drivers\STM32L4xx_HAL_Driver\Src) :         if (__HAL_UART_GET_FLAG(huart, UART_FLAG_IDLE) == SET)
+UART_RxISR_16BIT in stm32l4xx_hal_uart.c (D:\ProjectFolder\AliOS_Folder\Ali_DevKit_GPIO\Drivers\STM32L4xx_HAL_Driver\Src) :         if (__HAL_UART_GET_FLAG(huart, UART_FLAG_IDLE) == SET)
+UART_RxISR_8BIT_FIFOEN in stm32l4xx_hal_uart.c (D:\ProjectFolder\AliOS_Folder\Ali_DevKit_GPIO\Drivers\STM32L4xx_HAL_Driver\Src) :           if (__HAL_UART_GET_FLAG(huart, UART_FLAG_IDLE) == SET)
+UART_RxISR_16BIT_FIFOEN in stm32l4xx_hal_uart.c (D:\ProjectFolder\AliOS_Folder\Ali_DevKit_GPIO\Drivers\STM32L4xx_HAL_Driver\Src) :           if (__HAL_UART_GET_FLAG(huart, UART_FLAG_IDLE) == SET)
+stm32l4xx_hal_uart.h (D:\ProjectFolder\AliOS_Folder\Ali_DevKit_GPIO\Drivers\STM32L4xx_HAL_Driver\Inc) line 999 : #define __HAL_UART_GET_FLAG(__HANDLE__, __FLAG__) (((__HANDLE__)->Instance->ISR & (__FLAG__)) == (__FLAG__))
+HAL_UARTEx_ReceiveToIdle in stm32l4xx_hal_uart_ex.c (D:\ProjectFolder\AliOS_Folder\Ali_DevKit_GPIO\Drivers\STM32L4xx_HAL_Driver\Src) :       if (__HAL_UART_GET_FLAG(huart, UART_FLAG_IDLE))
+HAL_UARTEx_ReceiveToIdle in stm32l4xx_hal_uart_ex.c (D:\ProjectFolder\AliOS_Folder\Ali_DevKit_GPIO\Drivers\STM32L4xx_HAL_Driver\Src) :       if (__HAL_UART_GET_FLAG(huart, UART_FLAG_RXNE))
+usart.c (D:\ProjectFolder\AliOS_Folder\Ali_DevKit_GPIO\Core\Src) line 143 : 	while(__HAL_UART_GET_FLAG(&hlpuart1,UART_FLAG_TC)){};
+usart.c (D:\ProjectFolder\AliOS_Folder\Ali_DevKit_GPIO\Core\Src) line 150 : 	while(__HAL_UART_GET_FLAG(&hlpuart1,UART_FLAG_RXNE) == ){};
+fgetc in usart.c (D:\ProjectFolder\AliOS_Folder\Ali_DevKit_GPIO\Core\Src) :     while(__HAL_UART_GET_FLAG(&huart1, UART_FLAG_TC) == RESET){}///<等待发送完成
