@@ -187,7 +187,9 @@ void SysTick_Handler(void)
   /* USER CODE END SysTick_IRQn 0 */
   HAL_IncTick();
   /* USER CODE BEGIN SysTick_IRQn 1 */
-
+	#include "Usr_Config.h"
+	#include "Usr_Comm.h"
+	Usr_TickHandler();
   /* USER CODE END SysTick_IRQn 1 */
 }
 
