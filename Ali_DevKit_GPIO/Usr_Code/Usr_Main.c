@@ -12,6 +12,7 @@
 void Usr_InitSetup(void)
 {
 	Usr_Init_Led();
+	Usr_Init_Key();
 }
 
 

@@ -3,20 +3,15 @@
 
 #include "stm32l4xx_hal.h"
 
+#include "lwbtn_opt.h"
+#include "lwbtn/lwbtn.h"
+
+
 #include <stdint.h>
 #include "Usr_Config.h"
+#include "Usr_Comm.h"
 #include "Usr_Key.h"
 #include "Usr_Led.h"
-
-
-#define DEF_KEY1_PORT	GPIOE
-#define DEF_KEY1_PIN	GPIO_PIN_11
-
-#define DEF_KEY2_PORT	GPIOE
-#define DEF_KEY2_PIN	GPIO_PIN_14
-
-#define DEF_KEY3_PORT	GPIOE
-#define DEF_KEY3_PIN	GPIO_PIN_10
 
 
 
@@ -27,6 +22,177 @@ uint8_t Usr_KeyCode3 = 0;
 uint8_t Flg_Evt_Key1 = 0;
 uint8_t Flg_Evt_Key2 = 0;
 uint8_t Flg_Evt_Key3 = 0;
+
+
+#if(defined(DEF_USE_LWBTN_LIB)&&(DEF_USE_LWBTN_LIB==1))
+
+lwbtn_btn_t btns[3];
+
+uint8_t btn1_get_state(void)
+//uint8_t btn1_get_state(struct lwbtn* lwobj, struct lwbtn_btn* btn)
+{
+	//lwobj = lwobj;
+	//btn = btn;
+	
+	if(GPIO_PIN_RESET==HAL_GPIO_ReadPin(DEF_KEY1_PORT, DEF_KEY1_PIN))
+	{
+		return 1;
+	}
+	else
+	{
+		return 0;
+	}
+}
+
+uint8_t btn2_get_state(void)
+{
+	if(GPIO_PIN_RESET==HAL_GPIO_ReadPin(DEF_KEY2_PORT, DEF_KEY2_PIN))
+	{
+		return 1;
+	}
+	else
+	{
+		return 0;
+	}
+}
+
+uint8_t btn3_get_state(void)
+{
+	if(GPIO_PIN_RESET==HAL_GPIO_ReadPin(DEF_KEY3_PORT, DEF_KEY3_PIN))
+	{
+		return 1;
+	}
+	else
+	{
+		return 0;
+	}
+}
+
+lwbtn_evt_fn ptr_btn1_func;
+
+void btn1_evt_fn(struct lwbtn* lwobj, struct lwbtn_btn* btn, lwbtn_evt_t evt)
+{
+	lwobj = lwobj;
+	btn = btn;
+
+	if(btn == &btns[0])
+	{
+		switch(evt)
+		{
+			
+			case LWBTN_EVT_ONPRESS:		/*!< On press event - sent when valid press is detected (after debounce if enabled) */
+			{
+				HAL_GPIO_WritePin(DEF_LED1_PORT, DEF_LED1_PIN, GPIO_PIN_RESET);
+			}
+			break;
+			
+			case LWBTN_EVT_ONRELEASE:	/*!< On release event - sent when valid release event is detected (from active to inactive) */
+			{
+				HAL_GPIO_WritePin(DEF_LED1_PORT, DEF_LED1_PIN, GPIO_PIN_SET);
+			}
+			break;
+			
+			#if LWBTN_CFG_USE_CLICK || __DOXYGEN__
+	    	case LWBTN_EVT_ONCLICK:		/*!< On Click event - sent when valid sequence of on-press and on-release events occurs */
+			{
+
+			}
+			break;
+			#endif                 /* LWBTN_CFG_USE_CLICK || __DOXYGEN__ */
+
+			#if LWBTN_CFG_USE_KEEPALIVE || __DOXYGEN__
+			case LWBTN_EVT_KEEPALIVE:	/*!< Keep alive event - sent periodically when button is active */
+			{
+
+			}
+			break;
+			#endif
+
+			default:
+			
+			break;
+		}
+	}
+	
+	if(btn == &btns[1])
+	{
+		switch(evt)
+		{
+			
+			case LWBTN_EVT_ONPRESS:		/*!< On press event - sent when valid press is detected (after debounce if enabled) */
+			{
+				HAL_GPIO_WritePin(DEF_LED2_PORT, DEF_LED2_PIN, GPIO_PIN_RESET);
+			}
+			break;
+			
+			case LWBTN_EVT_ONRELEASE:	/*!< On release event - sent when valid release event is detected (from active to inactive) */
+			{
+				HAL_GPIO_WritePin(DEF_LED2_PORT, DEF_LED2_PIN, GPIO_PIN_SET);
+			}
+			break;
+			
+			#if LWBTN_CFG_USE_CLICK || __DOXYGEN__
+	    	case LWBTN_EVT_ONCLICK:		/*!< On Click event - sent when valid sequence of on-press and on-release events occurs */
+			{
+
+			}
+			break;
+			#endif                 /* LWBTN_CFG_USE_CLICK || __DOXYGEN__ */
+
+			#if LWBTN_CFG_USE_KEEPALIVE || __DOXYGEN__
+			case LWBTN_EVT_KEEPALIVE:	/*!< Keep alive event - sent periodically when button is active */
+			{
+
+			}
+			break;
+			#endif
+
+			default:
+			
+			break;
+		}
+	}
+	if(btn == &btns[2])
+	{
+		switch(evt)
+		{
+			
+			case LWBTN_EVT_ONPRESS:		/*!< On press event - sent when valid press is detected (after debounce if enabled) */
+			{
+				HAL_GPIO_WritePin(DEF_LED3_PORT, DEF_LED3_PIN, GPIO_PIN_RESET);
+			}
+			break;
+			
+			case LWBTN_EVT_ONRELEASE:	/*!< On release event - sent when valid release event is detected (from active to inactive) */
+			{
+				HAL_GPIO_WritePin(DEF_LED3_PORT, DEF_LED3_PIN, GPIO_PIN_SET);
+			}
+			break;
+			
+			#if LWBTN_CFG_USE_CLICK || __DOXYGEN__
+	    	case LWBTN_EVT_ONCLICK:		/*!< On Click event - sent when valid sequence of on-press and on-release events occurs */
+			{
+
+			}
+			break;
+			#endif                 /* LWBTN_CFG_USE_CLICK || __DOXYGEN__ */
+
+			#if LWBTN_CFG_USE_KEEPALIVE || __DOXYGEN__
+			case LWBTN_EVT_KEEPALIVE:	/*!< Keep alive event - sent periodically when button is active */
+			{
+
+			}
+			break;
+			#endif
+
+			default:
+			
+			break;
+		}
+	}
+}
+	
+#endif
 
 
 void Usr_Init_Key(void)
@@ -51,12 +217,28 @@ void Usr_Init_Key(void)
 	GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
 	GPIO_InitStruct.Pull = GPIO_PULLUP;
 	HAL_GPIO_Init(DEF_KEY3_PORT,&GPIO_InitStruct);
+
+
 	
+	
+	#if(defined(DEF_USE_LWBTN_LIB)&&(DEF_USE_LWBTN_LIB==1))
+	ptr_btn1_func = btn1_evt_fn;
+	
+	#if(defined(LWBTN_CFG_GET_STATE_MODE)&&(LWBTN_CFG_GET_STATE_MODE == LWBTN_GET_STATE_MODE_MANUAL))
+	lwbtn_init_ex(NULL, btns, sizeof(btns) / sizeof(btns[0]), NULL, ptr_btn1_func);
+	#endif
+	
+	#if !(defined(LWBTN_CFG_GET_STATE_MODE)&&(LWBTN_CFG_GET_STATE_MODE == LWBTN_GET_STATE_MODE_MANUAL))
+	//lwbtn_init_ex(NULL, btns, sizeof(btns) / sizeof(btns[0]), btn1_get_state, ptr_btn1_func);
+	#endif
+	
+	#endif
 }
 
 
 void Usr_Main_Key(void)
 {
+	#if 0
 	if(GPIO_PIN_RESET==HAL_GPIO_ReadPin(DEF_KEY1_PORT, DEF_KEY1_PIN))
 	{
 		HAL_GPIO_WritePin(DEF_LED1_PORT, DEF_LED1_PIN, GPIO_PIN_RESET);
@@ -83,8 +265,47 @@ void Usr_Main_Key(void)
 	{
 		HAL_GPIO_WritePin(DEF_LED3_PORT, DEF_LED3_PIN, GPIO_PIN_SET);
 	}
+
+	#endif
 	
+	#if(defined(DEF_USE_LWBTN_LIB)&&(DEF_USE_LWBTN_LIB==1))
+	if(Flg_EvtMs_10 == 1)
+	{
+		#if(LWBTN_CFG_GET_STATE_MODE == LWBTN_GET_STATE_MODE_MANUAL)
+		if(1 == btn1_get_state())
+		{
+			lwbtn_set_btn_state(&btns[0], 1);
+		}
+		else
+		{
+			lwbtn_set_btn_state(&btns[0], 0);
+		}
+		if(1 == btn2_get_state())
+		{
+			lwbtn_set_btn_state(&btns[1], 1);
+		}
+		else
+		{
+			lwbtn_set_btn_state(&btns[1], 0);
+		}
+		if(1 == btn3_get_state())
+		{
+			lwbtn_set_btn_state(&btns[2], 1);
+		}
+		else
+		{
+			lwbtn_set_btn_state(&btns[2], 0);
+		}
+		#endif
+		
+		lwbtn_process_ex(NULL, Usr_TickCounter0);
+		Flg_EvtMs_10 = 0;
+	}
+	#endif
 }
+
+
+
 
 
 

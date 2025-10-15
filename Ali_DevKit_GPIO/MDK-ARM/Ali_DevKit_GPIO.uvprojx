@@ -314,7 +314,7 @@
           </ArmAdsMisc>
           <Cads>
             <interw>1</interw>
-            <Optim>4</Optim>
+            <Optim>1</Optim>
             <oTime>0</oTime>
             <SplitLS>0</SplitLS>
             <OneElfS>1</OneElfS>
@@ -340,7 +340,7 @@
               <MiscControls></MiscControls>
               <Define>USE_HAL_DRIVER,STM32L496xx</Define>
               <Undefine></Undefine>
-              <IncludePath>../Core/Inc;../Drivers/STM32L4xx_HAL_Driver/Inc;../Drivers/STM32L4xx_HAL_Driver/Inc/Legacy;../Drivers/CMSIS/Device/ST/STM32L4xx/Include;../Drivers/CMSIS/Include;..\Usr_Code</IncludePath>
+              <IncludePath>../Core/Inc;../Drivers/STM32L4xx_HAL_Driver/Inc;../Drivers/STM32L4xx_HAL_Driver/Inc/Legacy;../Drivers/CMSIS/Device/ST/STM32L4xx/Include;../Drivers/CMSIS/Include;..\Usr_Code;..\Usr_Code\lwbtn\src\include\;..\Usr_Code\lwbtn\src\include\lwbtn</IncludePath>
             </VariousControls>
           </Cads>
           <Aads>
@@ -523,6 +523,11 @@
               <FileName>Usr_Key.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\Usr_Code\Usr_Key.c</FilePath>
+            </File>
+            <File>
+              <FileName>lwbtn.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Usr_Code\lwbtn\src\lwbtn\lwbtn.c</FilePath>
             </File>
           </Files>
         </Group>
