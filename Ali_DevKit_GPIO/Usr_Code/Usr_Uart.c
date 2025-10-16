@@ -12,42 +12,108 @@
 #include "usart.h"
 #include "Usr_Uart.h"
 
-uint8_t *ptrinfo = "Uart Debug;12345";
-uint8_t leninfo = sizeof("Uart Debug;");
+uint8_t RxCh[1] = {0};
+uint16_t RxLen = 1;
 
-uint8_t buff[5] = {'\n','C','n','t','0'};
-uint8_t lenbuff = 5;
 
-uint8_t UartCnt = 0;
+uint8_t U1_Tx_Buff[128];
+uint8_t U1_Tx_Head;
+uint8_t U1_Tx_Tail;
+uint8_t U1_Tx_Len;
+
+#define U1_RX_MAXLEN	128
+uint8_t U1_Rx_Buff[U1_RX_MAXLEN];
+uint8_t U1_Rx_Head;
+uint8_t U1_Rx_Tail;
+uint8_t U1_Rx_Len;
+
+
 
 void Usr_Init_Uart(void)
 {
-	//HAL_UART_Transmit(&hlpuart1,ptrinfo,10,1000);
+	//U1_Tx_Buff[128];
+	U1_Tx_Head = 0;
+	U1_Tx_Tail = 0;
+	U1_Tx_Len = 0;
 
-	UartCnt = 0;
-}
+	//U1_Rx_Buff[128];
+	U1_Rx_Head = 0;
+	U1_Rx_Tail = 0;
+	U1_Rx_Len = 0;
 	
+	HAL_UART_Receive_IT(&hlpuart1,RxCh,RxLen);
+}
+
 void Usr_Main_Uart(void)
 {	
+	#if 0
 	if(Flg_EvtMs_1000 == 1)
 	{
-		UartCnt++;
-		buff[4] = UartCnt;
-		//HAL_UART_Transmit(&hlpuart1,buff,5,1000);
+		Flg_EvtMs_1000 = 0;
+		
+		sprintf((char*)U1_Tx_Buff,"\nUart Counter, %d;",18);
+		HAL_UART_Transmit_IT(&hlpuart1,U1_Tx_Buff,18);
+	}
+	#endif
+	
+	while(U1_Rx_Len>0)
+	{
+		uint8_t ch;
+		
+		ch = U1_Rx_Buff[U1_Rx_Tail];
+		U1_Rx_Tail++;
+		if(U1_Rx_Head>=U1_RX_MAXLEN)
+		{
+			U1_Rx_Head = 0;
+		}
+		U1_Rx_Len--;
 
-		printf("\nUart Counter, %d;",UartCnt);
+		printf("%c",ch);
 	}
 }
 
-#if(1==0)
-#include <stdarg.h>
-static uint8_t ubuff[100] = {0};
-void Usr_printf()
+
+
+/**
+  * @brief  Rx Transfer completed callback.
+  * @param  huart UART handle.
+  * @retval None
+  */
+void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)
 {
-	
+  /* Prevent unused argument(s) compilation warning */
+  UNUSED(huart);
+
+  /* NOTE : This function should not be modified, when the callback is needed,
+            the HAL_UART_RxCpltCallback can be implemented in the user file.
+   */
+
+   if(huart == &hlpuart1)
+   {
+		U1_Rx_Buff[U1_Rx_Head] = RxCh[0];
+		
+		if(U1_Rx_Len<U1_RX_MAXLEN)
+		{
+			U1_Rx_Head++;
+			U1_Rx_Len++;
+			
+			if(U1_Rx_Head>=U1_RX_MAXLEN)
+			{
+				U1_Rx_Head = 0;
+			}
+			
+			if(U1_Rx_Head == U1_Rx_Tail)
+			{
+				U1_Rx_Head--;
+				U1_Rx_Len--;
+			}
+		}
+   }
+
+   HAL_UART_Receive_IT(&hlpuart1,RxCh,RxLen);
 }
 
-#endif
+
 
 #endif
 

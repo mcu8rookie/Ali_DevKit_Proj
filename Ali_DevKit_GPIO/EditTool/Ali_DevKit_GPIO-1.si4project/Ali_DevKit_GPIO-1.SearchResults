@@ -1,14 +1,4 @@
----- __HAL_UART_GET_FLAG Matches (13 in 4 files) ----
-UART_WaitOnFlagUntilTimeout in stm32l4xx_hal_uart.c (D:\ProjectFolder\AliOS_Folder\Ali_DevKit_GPIO\Drivers\STM32L4xx_HAL_Driver\Src) :   while ((__HAL_UART_GET_FLAG(huart, Flag) ? SET : RESET) == Status)
-UART_WaitOnFlagUntilTimeout in stm32l4xx_hal_uart.c (D:\ProjectFolder\AliOS_Folder\Ali_DevKit_GPIO\Drivers\STM32L4xx_HAL_Driver\Src) :         if (__HAL_UART_GET_FLAG(huart, UART_FLAG_ORE) == SET)
-UART_WaitOnFlagUntilTimeout in stm32l4xx_hal_uart.c (D:\ProjectFolder\AliOS_Folder\Ali_DevKit_GPIO\Drivers\STM32L4xx_HAL_Driver\Src) :         if (__HAL_UART_GET_FLAG(huart, UART_FLAG_RTOF) == SET)
-UART_RxISR_8BIT in stm32l4xx_hal_uart.c (D:\ProjectFolder\AliOS_Folder\Ali_DevKit_GPIO\Drivers\STM32L4xx_HAL_Driver\Src) :         if (__HAL_UART_GET_FLAG(huart, UART_FLAG_IDLE) == SET)
-UART_RxISR_16BIT in stm32l4xx_hal_uart.c (D:\ProjectFolder\AliOS_Folder\Ali_DevKit_GPIO\Drivers\STM32L4xx_HAL_Driver\Src) :         if (__HAL_UART_GET_FLAG(huart, UART_FLAG_IDLE) == SET)
-UART_RxISR_8BIT_FIFOEN in stm32l4xx_hal_uart.c (D:\ProjectFolder\AliOS_Folder\Ali_DevKit_GPIO\Drivers\STM32L4xx_HAL_Driver\Src) :           if (__HAL_UART_GET_FLAG(huart, UART_FLAG_IDLE) == SET)
-UART_RxISR_16BIT_FIFOEN in stm32l4xx_hal_uart.c (D:\ProjectFolder\AliOS_Folder\Ali_DevKit_GPIO\Drivers\STM32L4xx_HAL_Driver\Src) :           if (__HAL_UART_GET_FLAG(huart, UART_FLAG_IDLE) == SET)
-stm32l4xx_hal_uart.h (D:\ProjectFolder\AliOS_Folder\Ali_DevKit_GPIO\Drivers\STM32L4xx_HAL_Driver\Inc) line 999 : #define __HAL_UART_GET_FLAG(__HANDLE__, __FLAG__) (((__HANDLE__)->Instance->ISR & (__FLAG__)) == (__FLAG__))
-HAL_UARTEx_ReceiveToIdle in stm32l4xx_hal_uart_ex.c (D:\ProjectFolder\AliOS_Folder\Ali_DevKit_GPIO\Drivers\STM32L4xx_HAL_Driver\Src) :       if (__HAL_UART_GET_FLAG(huart, UART_FLAG_IDLE))
-HAL_UARTEx_ReceiveToIdle in stm32l4xx_hal_uart_ex.c (D:\ProjectFolder\AliOS_Folder\Ali_DevKit_GPIO\Drivers\STM32L4xx_HAL_Driver\Src) :       if (__HAL_UART_GET_FLAG(huart, UART_FLAG_RXNE))
-usart.c (D:\ProjectFolder\AliOS_Folder\Ali_DevKit_GPIO\Core\Src) line 143 : 	while(__HAL_UART_GET_FLAG(&hlpuart1,UART_FLAG_TC)){};
-usart.c (D:\ProjectFolder\AliOS_Folder\Ali_DevKit_GPIO\Core\Src) line 150 : 	while(__HAL_UART_GET_FLAG(&hlpuart1,UART_FLAG_RXNE) == ){};
-fgetc in usart.c (D:\ProjectFolder\AliOS_Folder\Ali_DevKit_GPIO\Core\Src) :     while(__HAL_UART_GET_FLAG(&huart1, UART_FLAG_TC) == RESET){}///<等待发送完成
+---- HAL_UART_IRQHandler Matches (3 in 3 files) ----
+stm32l4xx_hal_uart.c (D:\ProjectFolder\AliOS_Folder\Ali_DevKit_GPIO\Drivers\STM32L4xx_HAL_Driver\Src) line 2294 : void HAL_UART_IRQHandler(UART_HandleTypeDef *huart)
+stm32l4xx_hal_uart.h (D:\ProjectFolder\AliOS_Folder\Ali_DevKit_GPIO\Drivers\STM32L4xx_HAL_Driver\Inc) line 1713 : void HAL_UART_IRQHandler(UART_HandleTypeDef *huart);
+LPUART1_IRQHandler in stm32l4xx_it.c (D:\ProjectFolder\AliOS_Folder\Ali_DevKit_GPIO\Core\Src) :   HAL_UART_IRQHandler(&hlpuart1);

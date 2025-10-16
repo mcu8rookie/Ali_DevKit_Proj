@@ -30,7 +30,9 @@ void Usr_MainLoop(void)
 		Usr_Main_Uart();
 		
 		Flg_EvtMs_1 = 0;
-		Flg_EvtMs_1000 = 0;
+		
+		
+		
 	}
 }
 
