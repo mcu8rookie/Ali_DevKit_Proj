@@ -15,17 +15,17 @@
 uint8_t RxCh[1] = {0};
 uint16_t RxLen = 1;
 
-
-uint8_t U1_Tx_Buff[128];
-uint8_t U1_Tx_Head;
-uint8_t U1_Tx_Tail;
-uint8_t U1_Tx_Len;
+#define U1_TX_MAXLEN	128
+volatile uint8_t U1_Tx_Buff[U1_TX_MAXLEN];
+volatile uint8_t U1_Tx_Head;
+volatile uint8_t U1_Tx_Tail;
+volatile uint8_t U1_Tx_Len;
 
 #define U1_RX_MAXLEN	128
-uint8_t U1_Rx_Buff[U1_RX_MAXLEN];
-uint8_t U1_Rx_Head;
-uint8_t U1_Rx_Tail;
-uint8_t U1_Rx_Len;
+volatile uint8_t U1_Rx_Buff[U1_RX_MAXLEN];
+volatile uint8_t U1_Rx_Head;
+volatile uint8_t U1_Rx_Tail;
+volatile uint8_t U1_Rx_Len;
 
 
 
@@ -56,15 +56,15 @@ void Usr_Main_Uart(void)
 	}
 	#endif
 	
-	while(U1_Rx_Len>0)
+	if(U1_Rx_Len>0)
 	{
 		uint8_t ch;
 		
 		ch = U1_Rx_Buff[U1_Rx_Tail];
 		U1_Rx_Tail++;
-		if(U1_Rx_Head>=U1_RX_MAXLEN)
+		if(U1_Rx_Tail>=U1_RX_MAXLEN)
 		{
-			U1_Rx_Head = 0;
+			U1_Rx_Tail = 0;
 		}
 		U1_Rx_Len--;
 
@@ -90,10 +90,12 @@ void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)
 
    if(huart == &hlpuart1)
    {
-		U1_Rx_Buff[U1_Rx_Head] = RxCh[0];
+		
 		
 		if(U1_Rx_Len<U1_RX_MAXLEN)
 		{
+			U1_Rx_Buff[U1_Rx_Head] = RxCh[0];
+			
 			U1_Rx_Head++;
 			U1_Rx_Len++;
 			
@@ -101,12 +103,14 @@ void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)
 			{
 				U1_Rx_Head = 0;
 			}
-			
+
+			#if 0
 			if(U1_Rx_Head == U1_Rx_Tail)
 			{
 				U1_Rx_Head--;
 				U1_Rx_Len--;
 			}
+			#endif
 		}
    }
 

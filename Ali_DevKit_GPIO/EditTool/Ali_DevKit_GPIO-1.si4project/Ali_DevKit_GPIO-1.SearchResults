@@ -1,4 +1,12 @@
----- HAL_UART_IRQHandler Matches (3 in 3 files) ----
-stm32l4xx_hal_uart.c (D:\ProjectFolder\AliOS_Folder\Ali_DevKit_GPIO\Drivers\STM32L4xx_HAL_Driver\Src) line 2294 : void HAL_UART_IRQHandler(UART_HandleTypeDef *huart)
-stm32l4xx_hal_uart.h (D:\ProjectFolder\AliOS_Folder\Ali_DevKit_GPIO\Drivers\STM32L4xx_HAL_Driver\Inc) line 1713 : void HAL_UART_IRQHandler(UART_HandleTypeDef *huart);
-LPUART1_IRQHandler in stm32l4xx_it.c (D:\ProjectFolder\AliOS_Folder\Ali_DevKit_GPIO\Core\Src) :   HAL_UART_IRQHandler(&hlpuart1);
+---- AutoReloadPreload Matches (11 in 5 files) ----
+HAL_TIM_Base_Init in stm32l4xx_hal_tim.c (D:\ProjectFolder\AliOS_Folder\Ali_DevKit_GPIO\Drivers\STM32L4xx_HAL_Driver\Src) :   assert_param(IS_TIM_AUTORELOAD_PRELOAD(htim->Init.AutoReloadPreload));
+HAL_TIM_OC_Init in stm32l4xx_hal_tim.c (D:\ProjectFolder\AliOS_Folder\Ali_DevKit_GPIO\Drivers\STM32L4xx_HAL_Driver\Src) :   assert_param(IS_TIM_AUTORELOAD_PRELOAD(htim->Init.AutoReloadPreload));
+HAL_TIM_PWM_Init in stm32l4xx_hal_tim.c (D:\ProjectFolder\AliOS_Folder\Ali_DevKit_GPIO\Drivers\STM32L4xx_HAL_Driver\Src) :   assert_param(IS_TIM_AUTORELOAD_PRELOAD(htim->Init.AutoReloadPreload));
+HAL_TIM_IC_Init in stm32l4xx_hal_tim.c (D:\ProjectFolder\AliOS_Folder\Ali_DevKit_GPIO\Drivers\STM32L4xx_HAL_Driver\Src) :   assert_param(IS_TIM_AUTORELOAD_PRELOAD(htim->Init.AutoReloadPreload));
+HAL_TIM_OnePulse_Init in stm32l4xx_hal_tim.c (D:\ProjectFolder\AliOS_Folder\Ali_DevKit_GPIO\Drivers\STM32L4xx_HAL_Driver\Src) :   assert_param(IS_TIM_AUTORELOAD_PRELOAD(htim->Init.AutoReloadPreload));
+HAL_TIM_Encoder_Init in stm32l4xx_hal_tim.c (D:\ProjectFolder\AliOS_Folder\Ali_DevKit_GPIO\Drivers\STM32L4xx_HAL_Driver\Src) :   assert_param(IS_TIM_AUTORELOAD_PRELOAD(htim->Init.AutoReloadPreload));
+TIM_Base_SetConfig in stm32l4xx_hal_tim.c (D:\ProjectFolder\AliOS_Folder\Ali_DevKit_GPIO\Drivers\STM32L4xx_HAL_Driver\Src) :   MODIFY_REG(tmpcr1, TIM_CR1_ARPE, Structure->AutoReloadPreload);
+{anonTIM_Base_InitTypeDef} in stm32l4xx_hal_tim.h (D:\ProjectFolder\AliOS_Folder\Ali_DevKit_GPIO\Drivers\STM32L4xx_HAL_Driver\Inc) :   uint32_t AutoReloadPreload;  /*!< Specifies the auto-reload preload.
+HAL_InitTick in stm32l4xx_hal_timebase_tim_template.c (D:\ProjectFolder\AliOS_Folder\Ali_DevKit_GPIO\Drivers\STM32L4xx_HAL_Driver\Src) :     TimHandle.Init.AutoReloadPreload = TIM_AUTORELOAD_PRELOAD_DISABLE;
+HAL_TIMEx_HallSensor_Init in stm32l4xx_hal_tim_ex.c (D:\ProjectFolder\AliOS_Folder\Ali_DevKit_GPIO\Drivers\STM32L4xx_HAL_Driver\Src) :   assert_param(IS_TIM_AUTORELOAD_PRELOAD(htim->Init.AutoReloadPreload));
+MX_TIM6_Init in tim.c (D:\ProjectFolder\AliOS_Folder\Ali_DevKit_GPIO\Core\Src) :   htim6.Init.AutoReloadPreload = TIM_AUTORELOAD_PRELOAD_ENABLE;

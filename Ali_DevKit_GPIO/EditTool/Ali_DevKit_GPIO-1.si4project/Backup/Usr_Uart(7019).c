@@ -1,0 +1,119 @@
+#ifndef __USR_UART_C__
+#define __USR_UART_C__
+
+#include <stdint.h>
+#include <stdio.h>
+
+#include "stm32l4xx_hal.h"
+
+#include "Usr_Config.h"
+#include "Usr_Comm.h"
+
+#include "usart.h"
+#include "Usr_Uart.h"
+
+uint8_t RxCh[1] = {0};
+uint16_t RxLen = 1;
+
+
+uint8_t U1_Tx_Buff[128];
+uint8_t U1_Tx_Head;
+uint8_t U1_Tx_Tail;
+uint8_t U1_Tx_Len;
+
+#define U1_RX_MAXLEN	128
+uint8_t U1_Rx_Buff[U1_RX_MAXLEN];
+uint8_t U1_Rx_Head;
+uint8_t U1_Rx_Tail;
+uint8_t U1_Rx_Len;
+
+
+
+void Usr_Init_Uart(void)
+{
+	//U1_Tx_Buff[128];
+	U1_Tx_Head = 0;
+	U1_Tx_Tail = 0;
+	U1_Tx_Len = 0;
+
+	//U1_Rx_Buff[128];
+	U1_Rx_Head = 0;
+	U1_Rx_Tail = 0;
+	U1_Rx_Len = 0;
+	
+	HAL_UART_Receive_IT(&hlpuart1,RxCh,RxLen);
+}
+
+void Usr_Main_Uart(void)
+{	
+	#if 0
+	if(Flg_EvtMs_1000 == 1)
+	{
+		Flg_EvtMs_1000 = 0;
+		
+		sprintf((char*)U1_Tx_Buff,"\nUart Counter, %d;",18);
+		HAL_UART_Transmit_IT(&hlpuart1,U1_Tx_Buff,18);
+	}
+	#endif
+	
+	if(U1_Rx_Len>0)
+	{
+		uint8_t ch;
+		
+		ch = U1_Rx_Buff[U1_Rx_Tail];
+		U1_Rx_Tail++;
+		if(U1_Rx_Head>=U1_RX_MAXLEN)
+		{
+			U1_Rx_Head = 0;
+		}
+		U1_Rx_Len--;
+
+		printf("%c",ch);
+	}
+}
+
+
+
+/**
+  * @brief  Rx Transfer completed callback.
+  * @param  huart UART handle.
+  * @retval None
+  */
+void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)
+{
+  /* Prevent unused argument(s) compilation warning */
+  UNUSED(huart);
+
+  /* NOTE : This function should not be modified, when the callback is needed,
+            the HAL_UART_RxCpltCallback can be implemented in the user file.
+   */
+
+   if(huart == &hlpuart1)
+   {
+		U1_Rx_Buff[U1_Rx_Head] = RxCh[0];
+		
+		if(U1_Rx_Len<U1_RX_MAXLEN)
+		{
+			U1_Rx_Head++;
+			U1_Rx_Len++;
+			
+			if(U1_Rx_Head>=U1_RX_MAXLEN)
+			{
+				U1_Rx_Head = 0;
+			}
+			
+			if(U1_Rx_Head == U1_Rx_Tail)
+			{
+				U1_Rx_Head--;
+				U1_Rx_Len--;
+			}
+		}
+   }
+
+   HAL_UART_Receive_IT(&hlpuart1,RxCh,RxLen);
+}
+
+
+
+#endif
+

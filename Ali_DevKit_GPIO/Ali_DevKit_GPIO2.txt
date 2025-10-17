@@ -1,0 +1,66 @@
+Configuration	Ali_DevKit_GPIO
+STM32CubeMX 	6.15.0
+Date	10/15/2025
+MCU	STM32L496VGTx
+
+
+
+PERIPHERALS	MODES	FUNCTIONS	PINS
+LPUART1	Asynchronous	LPUART1_RX	PB10
+LPUART1	Asynchronous	LPUART1_TX	PB11
+SYS	SysTick	SYS_VS_Systick	VP_SYS_VS_Systick
+
+
+
+Pin Nb	PINs	FUNCTIONs	LABELs
+2	PE3	GPIO_Output	
+41	PE10	GPIO_Input	
+42	PE11	GPIO_Input	
+45	PE14	GPIO_Input	
+47	PB10	LPUART1_RX	
+48	PB11	LPUART1_TX	
+62	PD15	GPIO_Output	
+92	PB6	GPIO_Output	
+PERIPHERALS	MODES	FUNCTIONS	PINS
+LPUART1	Asynchronous	LPUART1_RX	PB10
+LPUART1	Asynchronous	LPUART1_TX	PB11
+SYS	SysTick	SYS_VS_Systick	VP_SYS_VS_Systick
+
+
+
+Pin Nb	PINs	FUNCTIONs	LABELs
+2	PE3	GPIO_Output	
+41	PE10	GPIO_Input	
+42	PE11	GPIO_Input	
+45	PE14	GPIO_Input	
+47	PB10	LPUART1_RX	
+48	PB11	LPUART1_TX	
+62	PD15	GPIO_Output	
+92	PB6	GPIO_Output	
+
+
+
+SOFTWARE PROJECT
+
+Project Settings : 
+Project Name : Ali_DevKit_GPIO
+Project Folder : D:\ProjectFolder\AliOS_Folder\Ali_DevKit_GPIO
+Toolchain / IDE : MDK-ARM V5.32
+Firmware Package Name and Version : STM32Cube FW_L4 V1.18.1
+
+
+Code Generation Settings : 
+STM32Cube MCU packages and embedded software packs : Copy all used libraries into the project folder
+Generate peripheral initialization as a pair of '.c/.h' files per peripheral : Yes
+Backup previously generated files when re-generating : No
+Delete previously generated files when not re-generated : Yes
+Set all free pins as analog (to optimize the power consumption) : No
+
+
+Toolchains Settings : 
+Compiler Optimizations : 
+
+
+
+
+
