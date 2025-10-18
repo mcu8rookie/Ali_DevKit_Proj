@@ -4,7 +4,9 @@
 
 #define OS_TYPE_NONE		(0)
 #define	OS_TYPE_FREERTOS	(1)
-#define DEF_OS_TYPE			OS_TYPE_FREERTOS
+
+#define DEF_OS_TYPE			OS_TYPE_NONE
+//#define DEF_OS_TYPE			OS_TYPE_FREERTOS
 
 #if(defined(DEF_OS_TYPE)&&(DEF_OS_TYPE==OS_TYPE_NONE))
 

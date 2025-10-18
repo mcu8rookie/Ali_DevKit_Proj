@@ -12,14 +12,43 @@
 #define DEF_LED3_PIN	GPIO_PIN_15
 
 
+extern uint8_t Flg_Led_Time;
+extern uint16_t Led_TimeSlice;
+
+void Usr_Led_Init(void);
 
 
-void Usr_Init_Led(void);
+void Usr_Led_Main(void);
 
 
-void Usr_Main_Led(void);
+
+#define DEF_LED_MODE_CONST_OFF	0
+#define DEF_LED_MODE_CONST_ON	1
+#define DEF_LED_MODE_REVERSAL	2
+#define DEF_LED_MODE_BLINK		3
+#define DEF_LED_MODE_UPDATE		0x80
+
+#define DEF_LED_NBRMAX			3
+
+typedef struct STRUCT_LED_TAG
+{
+	uint8_t mode;
+	uint8_t currstate;
+	uint16_t keeptime;
+	uint16_t on;
+	uint16_t off;
+}STRUCT_LED;
 
 
+extern STRUCT_LED LedSt[DEF_LED_NBRMAX];
+
+uint8_t Usr_Led_Set(uint8_t nbr,uint8_t arg);
+
+void Usr_LedSt_Init(uint8_t nbr);
+
+void Usr_LedSt_Set(uint8_t nbr, uint8_t mode, uint16_t on, uint16_t off);
+
+void Usr_Led_Process(uint8_t nbr);
 
 
 #endif

@@ -14,11 +14,9 @@
 #include "Usr_Key.h"
 #include "Usr_Uart.h"
 #include "Usr_Timer.h"
-
 #include "Usr_Task.h"
-
 #include "Usr_AppTask.h"
-
+#include "Usr_Lcd.h"
 
 void Usr_Task_Init(void)
 {
@@ -27,10 +25,11 @@ void Usr_Task_Init(void)
 	Usr_Create_Task3();
 	
 	#if 1
-	Usr_Init_Led();
-	Usr_Init_Key();
-	Usr_Init_Uart();
+	Usr_Led_Init();
+	Usr_Key_Init();
+	Usr_Uart_Init();
 	Usr_Timer_Init();
+	Usr_Lcd_Init();
 	printf("\nBoard Name: AliOS Things Developer Kit.\n");
 	#endif
 	

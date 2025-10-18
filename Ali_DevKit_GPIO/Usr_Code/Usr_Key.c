@@ -14,7 +14,6 @@
 #include "Usr_Led.h"
 
 
-
 uint8_t Usr_KeyCode1 = 0;
 uint8_t Usr_KeyCode2 = 0;
 uint8_t Usr_KeyCode3 = 0;
@@ -82,13 +81,35 @@ void btn1_evt_fn(struct lwbtn* lwobj, struct lwbtn_btn* btn, lwbtn_evt_t evt)
 			
 			case LWBTN_EVT_ONPRESS:		/*!< On press event - sent when valid press is detected (after debounce if enabled) */
 			{
+				#if 0
 				HAL_GPIO_WritePin(DEF_LED1_PORT, DEF_LED1_PIN, GPIO_PIN_RESET);
+				#endif
+				
+				#if 1
+				Usr_LedSt_Set(0, DEF_LED_MODE_CONST_ON, 1000, 1000);
+				Usr_LedSt_Set(1, DEF_LED_MODE_CONST_OFF, 1000, 1000);
+				Usr_LedSt_Set(2, DEF_LED_MODE_CONST_OFF, 1000, 1000);
+				#endif
 			}
 			break;
 			
 			case LWBTN_EVT_ONRELEASE:	/*!< On release event - sent when valid release event is detected (from active to inactive) */
 			{
+				#if 0
 				HAL_GPIO_WritePin(DEF_LED1_PORT, DEF_LED1_PIN, GPIO_PIN_SET);
+				#endif
+				
+				#if 0
+				Usr_LedSt_Set(0, DEF_LED_MODE_BLINK, 1500, 500);
+				Usr_LedSt_Set(1, DEF_LED_MODE_CONST_OFF, 1000, 1000);
+				Usr_LedSt_Set(2, DEF_LED_MODE_CONST_ON, 1000, 1000);
+				#endif
+				
+				#if 1
+				Usr_LedSt_Set(0, DEF_LED_MODE_CONST_OFF, 1000, 1000);
+				Usr_LedSt_Set(1, DEF_LED_MODE_CONST_OFF, 1000, 1000);
+				Usr_LedSt_Set(2, DEF_LED_MODE_CONST_OFF, 1000, 1000);
+				#endif
 			}
 			break;
 			
@@ -121,13 +142,36 @@ void btn1_evt_fn(struct lwbtn* lwobj, struct lwbtn_btn* btn, lwbtn_evt_t evt)
 			
 			case LWBTN_EVT_ONPRESS:		/*!< On press event - sent when valid press is detected (after debounce if enabled) */
 			{
+				#if 0
 				HAL_GPIO_WritePin(DEF_LED2_PORT, DEF_LED2_PIN, GPIO_PIN_RESET);
+				#endif
+				
+				#if 1
+				Usr_LedSt_Set(0, DEF_LED_MODE_CONST_OFF, 1000, 1000);
+				Usr_LedSt_Set(1, DEF_LED_MODE_CONST_ON, 1000, 1000);
+				Usr_LedSt_Set(2, DEF_LED_MODE_CONST_OFF, 1000, 1000);
+				#endif
 			}
 			break;
 			
 			case LWBTN_EVT_ONRELEASE:	/*!< On release event - sent when valid release event is detected (from active to inactive) */
 			{
+				#if 0
 				HAL_GPIO_WritePin(DEF_LED2_PORT, DEF_LED2_PIN, GPIO_PIN_SET);
+				#endif
+
+				#if 0
+				Usr_LedSt_Set(0, DEF_LED_MODE_BLINK, 50, 1500);
+				Usr_LedSt_Set(1, DEF_LED_MODE_BLINK, 1000, 1000);
+				Usr_LedSt_Set(2, DEF_LED_MODE_BLINK, 1500, 500);
+				#endif
+
+				#if 1
+				Usr_LedSt_Set(0, DEF_LED_MODE_CONST_OFF, 1000, 1000);
+				Usr_LedSt_Set(1, DEF_LED_MODE_CONST_OFF, 1000, 1000);
+				Usr_LedSt_Set(2, DEF_LED_MODE_CONST_OFF, 1000, 1000);
+				#endif
+				
 			}
 			break;
 			
@@ -159,13 +203,35 @@ void btn1_evt_fn(struct lwbtn* lwobj, struct lwbtn_btn* btn, lwbtn_evt_t evt)
 			
 			case LWBTN_EVT_ONPRESS:		/*!< On press event - sent when valid press is detected (after debounce if enabled) */
 			{
+				#if 0
 				HAL_GPIO_WritePin(DEF_LED3_PORT, DEF_LED3_PIN, GPIO_PIN_RESET);
+				#endif
+				
+				#if 1
+				Usr_LedSt_Set(0, DEF_LED_MODE_CONST_OFF, 1000, 1000);
+				Usr_LedSt_Set(1, DEF_LED_MODE_CONST_OFF, 1000, 1000);
+				Usr_LedSt_Set(2, DEF_LED_MODE_CONST_ON, 1000, 1000);
+				#endif
 			}
 			break;
 			
 			case LWBTN_EVT_ONRELEASE:	/*!< On release event - sent when valid release event is detected (from active to inactive) */
 			{
+				#if 0
 				HAL_GPIO_WritePin(DEF_LED3_PORT, DEF_LED3_PIN, GPIO_PIN_SET);
+				#endif
+				
+				#if 0
+				Usr_LedSt_Set(0, DEF_LED_MODE_CONST_OFF, 1000, 1000);
+				Usr_LedSt_Set(1, DEF_LED_MODE_CONST_OFF, 1000, 1000);
+				Usr_LedSt_Set(2, DEF_LED_MODE_CONST_OFF, 1000, 1000);
+				#endif
+				
+				#if 1
+				Usr_LedSt_Set(0, DEF_LED_MODE_CONST_OFF, 1000, 1000);
+				Usr_LedSt_Set(1, DEF_LED_MODE_CONST_OFF, 1000, 1000);
+				Usr_LedSt_Set(2, DEF_LED_MODE_CONST_OFF, 1000, 1000);
+				#endif
 			}
 			break;
 			
@@ -195,7 +261,7 @@ void btn1_evt_fn(struct lwbtn* lwobj, struct lwbtn_btn* btn, lwbtn_evt_t evt)
 #endif
 
 
-void Usr_Init_Key(void)
+void Usr_Key_Init(void)
 {
 	GPIO_InitTypeDef GPIO_InitStruct = {0};
 	
@@ -236,7 +302,7 @@ void Usr_Init_Key(void)
 }
 
 
-void Usr_Main_Key(void)
+void Usr_Key_Main(void)
 {
 	#if 0
 	if(GPIO_PIN_RESET==HAL_GPIO_ReadPin(DEF_KEY1_PORT, DEF_KEY1_PIN))

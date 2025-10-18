@@ -10,6 +10,7 @@
 #include "Usr_Key.h"
 #include "Usr_Uart.h"
 #include "Usr_Timer.h"
+#include "Usr_Lcd.h"
 
 #include "Usr_Task.h"
 
@@ -18,10 +19,11 @@ void Usr_InitSetup(void)
 {
 	
 	#if(defined(DEF_OS_TYPE)&&(DEF_OS_TYPE==OS_TYPE_NONE))
-	Usr_Init_Led();
-	Usr_Init_Key();
-	Usr_Init_Uart();
+	Usr_Led_Init();
+	Usr_Key_Init();
+	Usr_Uart_Init();
 	Usr_Timer_Init();
+	Usr_Lcd_Init();
 	printf("\nBoard Name: AliOS Things Developer Kit.\n");
 	#endif
 	
@@ -41,10 +43,11 @@ void Usr_MainLoop(void)
 	
 	if(Flg_EvtMs_1 == 1)
 	{
-		//Usr_Main_Led();
-		Usr_Main_Key();
-		Usr_Main_Uart();
+		Usr_Led_Main();
+		Usr_Key_Main();
+		Usr_Uart_Main();
 		Usr_Timer_Main();
+		Usr_Lcd_Main();
 		
 		Flg_EvtMs_1 = 0;
 	}

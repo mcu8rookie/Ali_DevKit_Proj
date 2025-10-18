@@ -10,7 +10,6 @@
 #include "Usr_Config.h"
 #include "Usr_Comm.h"
 #include "Usr_Led.h"
-
 #include "tim.h"
 
 
@@ -29,7 +28,7 @@ void Usr_Timer_Main(void)
 	{
 		Usr_TimCnt1 = 0;
 
-		#if 1
+		#if 0
 		HAL_GPIO_TogglePin(DEF_LED1_PORT, DEF_LED1_PIN);
 		HAL_GPIO_TogglePin(DEF_LED2_PORT, DEF_LED2_PIN);
 		HAL_GPIO_TogglePin(DEF_LED3_PORT, DEF_LED3_PIN);
@@ -40,6 +39,9 @@ void Usr_Timer_Main(void)
 void Usr_Timer_IntHandler(void)
 {
 	Usr_TimCnt1++;
+	
+	Flg_Led_Time = 1;
+	Led_TimeSlice++;
 }
 
 

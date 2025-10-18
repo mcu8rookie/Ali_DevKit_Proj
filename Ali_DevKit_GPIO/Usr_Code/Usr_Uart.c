@@ -29,7 +29,7 @@ volatile uint8_t U1_Rx_Len;
 
 
 
-void Usr_Init_Uart(void)
+void Usr_Uart_Init(void)
 {
 	//U1_Tx_Buff[128];
 	U1_Tx_Head = 0;
@@ -44,7 +44,7 @@ void Usr_Init_Uart(void)
 	HAL_UART_Receive_IT(&hlpuart1,RxCh,RxLen);
 }
 
-void Usr_Main_Uart(void)
+void Usr_Uart_Main(void)
 {	
 	#if 0
 	if(Flg_EvtMs_1000 == 1)

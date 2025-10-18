@@ -1,2 +1,13 @@
----- Usr_Create_Task Matches (1 in 1 files) ----
-Usr_Task.h (D:\ProjectFolder\AliOS_Folder\Ali_DevKit_GPIO\Usr_Code) line 10 : uint8_t Usr_Create_Task(void);
+---- keeptime Matches (12 in 2 files) ----
+Usr_Led_Main in Usr_Led.c (D:\ProjectFolder\AliOS_Folder\Ali_DevKit_GPIO\Usr_Code) : 			LedSt[i].keeptime++;
+Usr_Led_Process in Usr_Led.c (D:\ProjectFolder\AliOS_Folder\Ali_DevKit_GPIO\Usr_Code) : 				LedSt[nbr].keeptime = 0;
+Usr_Led_Process in Usr_Led.c (D:\ProjectFolder\AliOS_Folder\Ali_DevKit_GPIO\Usr_Code) : 				LedSt[nbr].keeptime = 0;
+Usr_Led_Process in Usr_Led.c (D:\ProjectFolder\AliOS_Folder\Ali_DevKit_GPIO\Usr_Code) : 					LedSt[nbr].keeptime = 0;
+Usr_Led_Process in Usr_Led.c (D:\ProjectFolder\AliOS_Folder\Ali_DevKit_GPIO\Usr_Code) : 					LedSt[nbr].keeptime = 0;
+Usr_Led_Process in Usr_Led.c (D:\ProjectFolder\AliOS_Folder\Ali_DevKit_GPIO\Usr_Code) : 					LedSt[nbr].keeptime = 0;
+Usr_Led_Process in Usr_Led.c (D:\ProjectFolder\AliOS_Folder\Ali_DevKit_GPIO\Usr_Code) : 					LedSt[nbr].keeptime = 0;
+Usr_Led_Process in Usr_Led.c (D:\ProjectFolder\AliOS_Folder\Ali_DevKit_GPIO\Usr_Code) : 					if(LedSt[nbr].keeptime>=LedSt[nbr].off)
+Usr_Led_Process in Usr_Led.c (D:\ProjectFolder\AliOS_Folder\Ali_DevKit_GPIO\Usr_Code) : 						LedSt[nbr].keeptime = 0;
+Usr_Led_Process in Usr_Led.c (D:\ProjectFolder\AliOS_Folder\Ali_DevKit_GPIO\Usr_Code) : 					if(LedSt[nbr].keeptime>=LedSt[nbr].off)
+Usr_Led_Process in Usr_Led.c (D:\ProjectFolder\AliOS_Folder\Ali_DevKit_GPIO\Usr_Code) : 						LedSt[nbr].keeptime = 0;
+STRUCT_LED_TAG in Usr_Led.h (D:\ProjectFolder\AliOS_Folder\Ali_DevKit_GPIO\Usr_Code) : 	uint16_t keeptime;
