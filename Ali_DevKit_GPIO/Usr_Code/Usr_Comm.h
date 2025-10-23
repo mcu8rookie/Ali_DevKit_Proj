@@ -20,6 +20,8 @@ extern volatile uint8_t Flg_EvtMs_10;
 extern volatile uint8_t Flg_EvtMs_100;
 extern volatile uint8_t Flg_EvtMs_1000;
 
+extern volatile uint32_t DebugVar;
+extern volatile uint32_t *DebugPtr;
 
 void Usr_TickHandler(void);
 

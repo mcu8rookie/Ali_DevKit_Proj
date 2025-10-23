@@ -37,6 +37,9 @@ volatile uint8_t Flg_EvtMs_10 = 0;
 volatile uint8_t Flg_EvtMs_100 = 0;
 volatile uint8_t Flg_EvtMs_1000 = 0;
 
+volatile uint32_t DebugVar __attribute__((at(0x2000C2C4)));
+volatile uint32_t *DebugPtr;
+
 
 void Usr_TickHandler(void)
 {

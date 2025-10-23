@@ -115,15 +115,15 @@ uint8_t Usr_SwSpi_ReadData(uint8_t *ptr)
 
 void Usr_Lcd_Init(void)
 {
-	LCD_Init( );
-	LCD_Fill(0,0,LCD_W,LCD_H,WHITE);
-	LCD_Fill(0,0,LCD_W,LCD_H,RED);
-	LCD_Fill(0,0,LCD_W,LCD_H,BLUE);
-	LCD_Fill(0,0,LCD_W,LCD_H,YELLOW);
+	LCD_Init();
+	//LCD_Fill(0,0,LCD_W,LCD_H,WHITE);
+	//LCD_Fill(0,0,LCD_W,LCD_H,RED);
+	//LCD_Fill(0,0,LCD_W,LCD_H,BLUE);
+	LCD_Fill(0,0,LCD_W,LCD_H,BLACK);
 	
-	printf("init finished!\r\n");
+	printf("\ninit finished!\n");
 
-#if 1
+#if 0
 {
 	uint8_t i,j;
 	float t = 0.0f;
@@ -160,7 +160,7 @@ void Usr_Lcd_Main(void)
 	#if 1
 	static float t = 0.0f;
 	
-	if(Flg_EvtMs_1000 == 1)
+	//if(Flg_EvtMs_1000 == 1)
 	{
 		LCD_ShowFloatNum1(128,70,t,4,RED,WHITE,16);
 		

@@ -1,13 +1,6 @@
----- keeptime Matches (12 in 2 files) ----
-Usr_Led_Main in Usr_Led.c (D:\ProjectFolder\AliOS_Folder\Ali_DevKit_GPIO\Usr_Code) : 			LedSt[i].keeptime++;
-Usr_Led_Process in Usr_Led.c (D:\ProjectFolder\AliOS_Folder\Ali_DevKit_GPIO\Usr_Code) : 				LedSt[nbr].keeptime = 0;
-Usr_Led_Process in Usr_Led.c (D:\ProjectFolder\AliOS_Folder\Ali_DevKit_GPIO\Usr_Code) : 				LedSt[nbr].keeptime = 0;
-Usr_Led_Process in Usr_Led.c (D:\ProjectFolder\AliOS_Folder\Ali_DevKit_GPIO\Usr_Code) : 					LedSt[nbr].keeptime = 0;
-Usr_Led_Process in Usr_Led.c (D:\ProjectFolder\AliOS_Folder\Ali_DevKit_GPIO\Usr_Code) : 					LedSt[nbr].keeptime = 0;
-Usr_Led_Process in Usr_Led.c (D:\ProjectFolder\AliOS_Folder\Ali_DevKit_GPIO\Usr_Code) : 					LedSt[nbr].keeptime = 0;
-Usr_Led_Process in Usr_Led.c (D:\ProjectFolder\AliOS_Folder\Ali_DevKit_GPIO\Usr_Code) : 					LedSt[nbr].keeptime = 0;
-Usr_Led_Process in Usr_Led.c (D:\ProjectFolder\AliOS_Folder\Ali_DevKit_GPIO\Usr_Code) : 					if(LedSt[nbr].keeptime>=LedSt[nbr].off)
-Usr_Led_Process in Usr_Led.c (D:\ProjectFolder\AliOS_Folder\Ali_DevKit_GPIO\Usr_Code) : 						LedSt[nbr].keeptime = 0;
-Usr_Led_Process in Usr_Led.c (D:\ProjectFolder\AliOS_Folder\Ali_DevKit_GPIO\Usr_Code) : 					if(LedSt[nbr].keeptime>=LedSt[nbr].off)
-Usr_Led_Process in Usr_Led.c (D:\ProjectFolder\AliOS_Folder\Ali_DevKit_GPIO\Usr_Code) : 						LedSt[nbr].keeptime = 0;
-STRUCT_LED_TAG in Usr_Led.h (D:\ProjectFolder\AliOS_Folder\Ali_DevKit_GPIO\Usr_Code) : 	uint16_t keeptime;
+---- LCD_ShowFloatNum1 Matches (5 in 4 files) ----
+st7789.c (D:\ProjectFolder\AliOS_Folder\Ali_DevKit_GPIO\Usr_Code\LibST7789) line 853 : void LCD_ShowFloatNum1(uint16_t x,uint16_t y,float num,uint8_t len,uint16_t fc,uint16_t bc,uint8_t sizey)
+st7789.h (D:\ProjectFolder\AliOS_Folder\Ali_DevKit_GPIO\Usr_Code\LibST7789) line 54 : void LCD_ShowFloatNum1(uint16_t x,uint16_t y,float num,uint8_t len,uint16_t fc,uint16_t bc,uint8_t sizey);//显示两位小数变量
+Usr_Task1_Func in Usr_AppTask.c (D:\ProjectFolder\AliOS_Folder\Ali_DevKit_GPIO\Usr_Code) : 		LCD_ShowFloatNum1(100,0,FltNbr1,4,RED,WHITE,16);
+Usr_Lcd_Init in Usr_Lcd.c (D:\ProjectFolder\AliOS_Folder\Ali_DevKit_GPIO\Usr_Code) : 		LCD_ShowFloatNum1(128,70,t,4,RED,WHITE,16);
+Usr_Lcd_Main in Usr_Lcd.c (D:\ProjectFolder\AliOS_Folder\Ali_DevKit_GPIO\Usr_Code) : 		LCD_ShowFloatNum1(128,70,t,4,RED,WHITE,16);

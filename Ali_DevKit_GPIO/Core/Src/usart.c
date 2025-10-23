@@ -128,25 +128,7 @@ void HAL_UART_MspDeInit(UART_HandleTypeDef* uartHandle)
 
 /* USER CODE BEGIN 1 */
 
-struct FILE
-{
-	int handle;
-};
-
-int fputc(int ch, FILE *f)
-{
-	HAL_UART_Transmit(&hlpuart1,(uint8_t*)&ch,1,0xFFFF);
-	while(__HAL_UART_GET_FLAG(&hlpuart1,UART_FLAG_TC) == RESET){};
-	return ch;
-}
-
-int fgetc(FILE *f)
-{
-	uint8_t ch = 0;
-	HAL_UART_Receive(&hlpuart1,&ch,1,0xFF);
-	while(__HAL_UART_GET_FLAG(&hlpuart1,UART_FLAG_RXNE) == RESET){};
-	return ch;
-}
-
 
 /* USER CODE END 1 */
+
+

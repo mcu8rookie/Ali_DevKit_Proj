@@ -317,7 +317,7 @@
  * https://www.freertos.org/RTOS-Cortex-M3-M4.html for information specific to
  * ARM Cortex-M devices. */
 //#define configKERNEL_INTERRUPT_PRIORITY          0
-#define configKERNEL_INTERRUPT_PRIORITY          15
+#define configKERNEL_INTERRUPT_PRIORITY          (15<<4)
 
 
 /* configMAX_SYSCALL_INTERRUPT_PRIORITY sets the interrupt priority above which
@@ -327,12 +327,14 @@
  * See https://www.freertos.org/RTOS-Cortex-M3-M4.html for information specific to
  * ARM Cortex-M devices. */
 //#define configMAX_SYSCALL_INTERRUPT_PRIORITY     0
-#define configMAX_SYSCALL_INTERRUPT_PRIORITY     (8<<4)
+#define configMAX_SYSCALL_INTERRUPT_PRIORITY     (5<<4)
 
 
 /* Another name for configMAX_SYSCALL_INTERRUPT_PRIORITY - the name used depends
  * on the FreeRTOS port. */
-#define configMAX_API_CALL_INTERRUPT_PRIORITY    0
+//#define configMAX_API_CALL_INTERRUPT_PRIORITY    0
+#define configMAX_API_CALL_INTERRUPT_PRIORITY    configMAX_SYSCALL_INTERRUPT_PRIORITY
+
 
 /******************************************************************************/
 /* Hook and callback function related definitions. ****************************/
@@ -366,8 +368,8 @@
  * the stack overflow callback when configCHECK_FOR_STACK_OVERFLOW is set to 1.
  * See https://www.freertos.org/Stacks-and-stack-overflow-checking.html  Defaults
  * to 0 if left undefined. */
-//#define configCHECK_FOR_STACK_OVERFLOW        2
-#define configCHECK_FOR_STACK_OVERFLOW        0
+#define configCHECK_FOR_STACK_OVERFLOW        2
+//#define configCHECK_FOR_STACK_OVERFLOW        0
 
 
 /******************************************************************************/
@@ -605,7 +607,7 @@
  * and Cortex-M85 ports as M-Profile Vector Extension (MVE) is available only on
  * these architectures. configENABLE_MVE must be left undefined, or defined to 0
  * for the Cortex-M23,Cortex-M33 and Cortex-M35P ports. */
-#define configENABLE_MVE                  1
+#define configENABLE_MVE                  0
 
 /******************************************************************************/
 /* ARMv7-M and ARMv8-M port Specific Configuration definitions. ***************/

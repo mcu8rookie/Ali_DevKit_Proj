@@ -17,28 +17,48 @@
 
 #include "Usr_Task.h"
 
+#include "Usr_Lcd.h"
+
+#include "st7789.h"
+
+
 
 
 // About Task1, Begin;
 #define 	TASK1_NAME	"TASK1_NAME"
-#define 	TASK1_STACK_SIZE	(128)
+#define 	TASK1_STACK_SIZE	(4096)
 uint8_t 	*Task1_Para_Ptr = NULL;
 #define 	TASK1_PRIORITY	(10)
 StackType_t	Task1_Stack[TASK1_STACK_SIZE];
 TaskHandle_t	Task1_TaskHandle = NULL;
 StaticTask_t	Task1_StaticTCB;
+static float FltNbr1 = 0.0f;
 
 void Usr_Task1_Func(void *ptr)
 {
 	static uint8_t TaskRunCnt = 0;
+	
 	ptr = ptr;
 	
 	printf("\nTask1 Running");
+
+	//vTaskSuspendAll();
+	Usr_Lcd_Init();
+	//xTaskResumeAll();
 	
 	while(1)
 	{
-		printf("\nTask1 Running Cnt,%d,",TaskRunCnt);
+		printf("\nTask1 Running Cnt,%d,\t\t%f",TaskRunCnt,FltNbr1);
 		TaskRunCnt++;
+		FltNbr1+=0.01f;
+
+		//vTaskSuspendAll();
+		//Usr_Lcd_Main();
+		//xTaskResumeAll();
+		
+		LCD_ShowIntNum(0,0,TaskRunCnt,4,RED,WHITE,16);
+		LCD_ShowFloatNum1(100,0,FltNbr1,4,RED,WHITE,16);
+		//LCD_ShowIntNum(0,40,TaskRunCnt,4,RED,WHITE,16);
 		
 		vTaskDelay(1000);
 	}
@@ -73,25 +93,32 @@ uint8_t Usr_Create_Task1(void)
 
 // About Task2, Begin;
 #define 	TASK2_NAME	"TASK2_NAME"
-#define 	TASK2_STACK_SIZE	(128)
+#define 	TASK2_STACK_SIZE	(4096)
 uint8_t 	*Task2_Para_Ptr	= NULL;
 #define		TASK2_PROORITY	(10)
 StackType_t 	Task2_Stack[TASK2_STACK_SIZE];
 TaskHandle_t	Task2_TaskHanle = NULL;
-StaticTask_t	Task2_StaticPCB;
+StaticTask_t	Task2_StaticTCB;
+static float FltNbr2 = 0.0f;
 
 void Usr_Task2_Func(void *ptr)
 {
 	static uint8_t TaskRunCnt = 0;
+	
 	ptr = ptr;
 	
+	//printf("\nTask2 Running 0x%08X, ",DebugVar);
 	printf("\nTask2 Running");
 	
 	while(1)
 	{
-		printf("\nTask2 RunCnt,%d,",TaskRunCnt);
+		printf("\nTask2 RunCnt,%d,\t\t%f,",TaskRunCnt,FltNbr2);
 		TaskRunCnt++;
-		vTaskDelay(2000);
+		FltNbr2+=0.01f;
+		
+		LCD_ShowIntNum(0,20,TaskRunCnt,4,RED,WHITE,16);
+		LCD_ShowFloatNum1(100,20,FltNbr2,4,RED,WHITE,16);
+		vTaskDelay(1000);
 	}
 }
 
@@ -107,7 +134,7 @@ uint8_t Usr_Create_Task2(void)
 		Task2_Para_Ptr,
 		TASK2_PROORITY,
 		Task2_Stack,
-		&Task2_StaticPCB
+		&Task2_StaticTCB
 	);
 	
 	if(Task2_TaskHanle != NULL)
@@ -127,7 +154,7 @@ uint8_t 	*Task3_Para_Ptr	= NULL;
 #define		TASK3_PROORITY	(10)
 StackType_t 	Task3_Stack[TASK3_STACK_SIZE];
 TaskHandle_t	Task3_TaskHanle = NULL;
-StaticTask_t	Task3_StaticPCB;
+StaticTask_t	Task3_StaticTCB;
 
 void Usr_Task3_Func(void *ptr)
 {
@@ -156,7 +183,7 @@ uint8_t Usr_Create_Task3(void)
 		Task3_Para_Ptr,
 		TASK3_PROORITY,
 		Task3_Stack,
-		&Task3_StaticPCB
+		&Task3_StaticTCB
 	);
 	
 	if(Task3_TaskHanle != NULL)
@@ -167,6 +194,55 @@ uint8_t Usr_Create_Task3(void)
 	return TaskNbr;
 }
 // About Task3, End;
+
+// About TaskLed, Begin;
+#define 	TASK_LED_NAME	"TASK_LED_NAME"
+#define 	TASK_LED_STACK_SIZE	(128)
+uint8_t 	*Task_Led_Para_Ptr	= NULL;
+#define		TASK_LED_PROORITY	(10)
+StackType_t 	Task_Led_Stack[TASK_LED_STACK_SIZE];
+TaskHandle_t	Task_Led_TaskHanle = NULL;
+StaticTask_t	Task_Led_StaticTCB;
+
+void Usr_Task_Led_Func(void *ptr)
+{
+	static uint8_t TaskRunCnt = 0;
+	ptr = ptr;
+	
+	printf("\nTask_Led Running");
+	
+	while(1)
+	{
+		printf("\nTask_Led RunCnt,%d,",TaskRunCnt);
+		TaskRunCnt++;
+		vTaskDelay(3000);
+	}
+}
+
+uint8_t Usr_Create_Task_Led(void)
+{
+	uint8_t TaskNbr = 0;
+	// Create Task_Led;
+	Task_Led_TaskHanle = NULL;
+	Task_Led_TaskHanle = xTaskCreateStatic(
+		Usr_Task_Led_Func,
+		TASK_LED_NAME,
+		TASK_LED_STACK_SIZE,
+		Task_Led_Para_Ptr,
+		TASK_LED_PROORITY,
+		Task_Led_Stack,
+		&Task_Led_StaticTCB
+	);
+	
+	if(Task_Led_TaskHanle != NULL)
+	{
+		TaskNbr++;
+	}
+
+	return TaskNbr;
+}
+// About TaskLed, End;
+
 
 
 #endif

@@ -1,6 +1,9 @@
 #include "st7789.h"
 #include "font.h"
 
+#include "Usr_Config.h"
+//#include "stm32l4xx_hal.h"
+
 /**************** 用户处理区域  Start *********************/
 // 这部分处理自己写的时候可以分文件
 
@@ -134,7 +137,15 @@ uint8_t lcd_read_write_byte(uint8_t TxData)
 	#if LCD_USE_SOFT_SPI
 		RxData = soft_spi_read_write_byte(&soft_spi,TxData);	
 	#else
-		HAL_SPI_TransmitReceive(&hspi1,&TxData,&RxData,1, 100);  
+		#if(defined(DEF_SPI1_TYPE)&&(DEF_SPI1_TYPE==SPI1_TYPE_NORMAL))
+			//HAL_SPI_TransmitReceive(&hspi1,&TxData,&RxData,1, 100);
+			HAL_SPI_Transmit(&hspi1,&TxData,1, 100); 
+		#endif
+		
+		#if(defined(DEF_SPI1_TYPE)&&(DEF_SPI1_TYPE==SPI1_TYPE_DMA))
+			HAL_SPI_Transmit_DMA(&hspi1,&TxData,1);  
+		#endif
+		
 	#endif
 	return RxData;
 }

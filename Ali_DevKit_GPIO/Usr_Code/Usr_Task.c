@@ -20,16 +20,19 @@
 
 void Usr_Task_Init(void)
 {
+	DebugPtr = &DebugVar;
+	
 	Usr_Create_Task1();
 	Usr_Create_Task2();
-	Usr_Create_Task3();
+	//Usr_Create_Task3();
+	//Usr_Create_Task_Led();
 	
 	#if 1
 	Usr_Led_Init();
 	Usr_Key_Init();
 	Usr_Uart_Init();
 	Usr_Timer_Init();
-	Usr_Lcd_Init();
+	//Usr_Lcd_Init();
 	printf("\nBoard Name: AliOS Things Developer Kit.\n");
 	#endif
 	

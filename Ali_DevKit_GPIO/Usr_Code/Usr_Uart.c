@@ -119,5 +119,75 @@ void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)
 
 
 
+#if 1
+#if 0
+struct FILE
+{
+	int handle;
+};
+
+int fputc(int ch, FILE *f)
+{
+	HAL_UART_Transmit(&hlpuart1,(uint8_t*)&ch,1,0xFFFF);
+	//HAL_UART_Transmit_IT(&hlpuart1,(uint8_t*)&ch,1);
+	while(__HAL_UART_GET_FLAG(&hlpuart1,UART_FLAG_TC) == RESET){};
+	return ch;
+}
+
+int fgetc(FILE *f)
+{
+	uint8_t ch = 0;
+	HAL_UART_Receive(&hlpuart1,&ch,1,0xFF);
+	while(__HAL_UART_GET_FLAG(&hlpuart1,UART_FLAG_RXNE) == RESET){};
+	return ch;
+}
+#endif
+
+#if 1
+#include <stdio.h>
+
+/* 告知连接器不从C库链接使用半主机的函数 */
+#pragma import(__use_no_semihosting)
+
+/* 定义 _sys_exit() 以避免使用半主机模式 */
+void _sys_exit(int x)
+{
+    x = x;
+}
+
+/* 标准库需要的支持类型 */
+struct __FILE
+{
+    int handle;
+};
+
+FILE __stdout;
+
+/*  */
+int fputc(int ch, FILE *stream)
+#if 0
+{
+	/* 不同芯片的串口标志位不一定相同！ */
+    while((USART1->SR & 0X40) == 0);
+    /* 串口发送完成，将该字符发送 */
+    USART1->DR = (uint8_t) ch;
+    return ch;
+}
+#endif
+#if 1
+{
+	HAL_UART_Transmit(&hlpuart1,(uint8_t*)&ch,1,0xFFFF);
+	//HAL_UART_Transmit_IT(&hlpuart1,(uint8_t*)&ch,1);
+	while(__HAL_UART_GET_FLAG(&hlpuart1,UART_FLAG_TC) == RESET){};
+	return ch;
+}
+
+#endif
+
+#endif
+
+#endif
+
+
 #endif
 
