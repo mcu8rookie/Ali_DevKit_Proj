@@ -10,6 +10,9 @@ uint8_t Usr_Create_Task3(void);
 
 uint8_t Usr_Create_Task_Led(void);
 
+uint8_t Usr_Create_Task_Key(void);
+
+uint8_t Usr_Create_Task_Lcd(void);
 
 
 #endif

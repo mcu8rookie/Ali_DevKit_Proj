@@ -24,8 +24,10 @@ void Usr_Task_Init(void)
 	
 	Usr_Create_Task1();
 	Usr_Create_Task2();
-	//Usr_Create_Task3();
-	//Usr_Create_Task_Led();
+	Usr_Create_Task3();
+	Usr_Create_Task_Led();
+	Usr_Create_Task_Key();
+	Usr_Create_Task_Lcd();
 	
 	#if 1
 	Usr_Led_Init();

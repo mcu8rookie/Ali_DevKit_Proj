@@ -372,7 +372,38 @@ void Usr_Key_Main(void)
 
 
 
-
+void Usr_Key_Proc1(void)
+{
+	
+	#if(LWBTN_CFG_GET_STATE_MODE == LWBTN_GET_STATE_MODE_MANUAL)
+	if(1 == btn1_get_state())
+	{
+		lwbtn_set_btn_state(&btns[0], 1);
+	}
+	else
+	{
+		lwbtn_set_btn_state(&btns[0], 0);
+	}
+	if(1 == btn2_get_state())
+	{
+		lwbtn_set_btn_state(&btns[1], 1);
+	}
+	else
+	{
+		lwbtn_set_btn_state(&btns[1], 0);
+	}
+	if(1 == btn3_get_state())
+	{
+		lwbtn_set_btn_state(&btns[2], 1);
+	}
+	else
+	{
+		lwbtn_set_btn_state(&btns[2], 0);
+	}
+	#endif
+	
+	lwbtn_process_ex(NULL, Usr_TickCounter0);
+}
 
 
 

@@ -1,0 +1,294 @@
+#ifndef __USR_APPTASK_C__
+#define __USR_APPTASK_C__
+
+#include <stdint.h>
+#include <stdio.h>
+
+#include "FreeRTOSConfig.h"
+#include "FreeRTOS.h"
+#include "task.h"
+
+#include "Usr_Config.h"
+#include "Usr_Comm.h"
+#include "Usr_Led.h"
+#include "Usr_Key.h"
+#include "Usr_Uart.h"
+#include "Usr_Timer.h"
+
+#include "Usr_Task.h"
+
+#include "Usr_Lcd.h"
+
+#include "st7789.h"
+
+
+
+
+// About Task1, Begin;
+#define 	TASK1_NAME	"TASK1_NAME"
+#define 	TASK1_STACK_SIZE	(4096)
+uint8_t 	*Task1_Para_Ptr = NULL;
+#define 	TASK1_PRIORITY	(10)
+StackType_t	Task1_Stack[TASK1_STACK_SIZE];
+TaskHandle_t	Task1_TaskHandle = NULL;
+StaticTask_t	Task1_StaticTCB;
+static float FltNbr1 = 0.0f;
+
+void Usr_Task1_Func(void *ptr)
+{
+	static uint8_t TaskRunCnt = 0;
+	
+	ptr = ptr;
+	
+	printf("\nTask1 Startup.");
+	
+	//vTaskSuspendAll();
+	Usr_Lcd_Init();
+	//xTaskResumeAll();
+	
+	while(1)
+	{
+		printf("\nTask1 RunCnt,%d,\t\t%f",TaskRunCnt,FltNbr1);
+		TaskRunCnt++;
+		FltNbr1+=0.01f;
+
+		//vTaskSuspendAll();
+		//Usr_Lcd_Main();
+		//xTaskResumeAll();
+		
+		LCD_ShowIntNum(0,0,TaskRunCnt,4,RED,WHITE,16);
+		LCD_ShowFloatNum1(100,0,FltNbr1,4,RED,WHITE,16);
+		//LCD_ShowIntNum(0,40,TaskRunCnt,4,RED,WHITE,16);
+		
+		vTaskDelay(1000);
+	}
+	
+}
+uint8_t Usr_Create_Task1(void)
+{
+	uint8_t TaskNbr = 0;
+
+	// Create Task1;
+	Task1_TaskHandle = NULL;
+	Task1_TaskHandle = xTaskCreateStatic(
+		Usr_Task1_Func,
+		TASK1_NAME,
+		TASK1_STACK_SIZE,
+		Task1_Para_Ptr,
+		TASK1_PRIORITY,
+		Task1_Stack,
+		&Task1_StaticTCB
+		);
+
+	if(Task1_TaskHandle != NULL)
+	{
+		TaskNbr++;
+	}
+	
+	return TaskNbr;
+}
+
+// About Task1, End;
+
+
+// About Task2, Begin;
+#define 	TASK2_NAME	"TASK2_NAME"
+#define 	TASK2_STACK_SIZE	(4096)
+uint8_t 	*Task2_Para_Ptr	= NULL;
+#define		TASK2_PROORITY	(10)
+StackType_t 	Task2_Stack[TASK2_STACK_SIZE];
+TaskHandle_t	Task2_TaskHanle = NULL;
+StaticTask_t	Task2_StaticTCB;
+static float FltNbr2 = 0.0f;
+
+void Usr_Task2_Func(void *ptr)
+{
+	static uint8_t TaskRunCnt = 0;
+	
+	ptr = ptr;
+	
+	//printf("\nTask2 Running 0x%08X, ",DebugVar);
+	printf("\nTask2 Startup. ");
+	
+	while(1)
+	{
+		printf("\nTask2 RunCnt,%d,\t\t%f,",TaskRunCnt,FltNbr2);
+		TaskRunCnt++;
+		FltNbr2+=0.01f;
+		
+		LCD_ShowIntNum(0,20,TaskRunCnt,4,RED,WHITE,16);
+		LCD_ShowFloatNum1(100,20,FltNbr2,4,RED,WHITE,16);
+		vTaskDelay(1000);
+	}
+}
+
+uint8_t Usr_Create_Task2(void)
+{
+	uint8_t TaskNbr = 0;
+	// Create Task2;
+	Task2_TaskHanle = NULL;
+	Task2_TaskHanle = xTaskCreateStatic(
+		Usr_Task2_Func,
+		TASK2_NAME,
+		TASK2_STACK_SIZE,
+		Task2_Para_Ptr,
+		TASK2_PROORITY,
+		Task2_Stack,
+		&Task2_StaticTCB
+	);
+	
+	if(Task2_TaskHanle != NULL)
+	{
+		TaskNbr++;
+	}
+
+	return TaskNbr;
+}
+
+// About Task2, End;
+
+// About Task3, Begin;
+#define 	TASK3_NAME	"TASK3_NAME"
+#define 	TASK3_STACK_SIZE	(128)
+uint8_t 	*Task3_Para_Ptr	= NULL;
+#define		TASK3_PROORITY	(10)
+StackType_t 	Task3_Stack[TASK3_STACK_SIZE];
+TaskHandle_t	Task3_TaskHanle = NULL;
+StaticTask_t	Task3_StaticTCB;
+
+void Usr_Task3_Func(void *ptr)
+{
+	static uint8_t TaskRunCnt = 0;
+	ptr = ptr;
+	
+	printf("\nTask3 Startup. ");
+	
+	while(1)
+	{
+		printf("\nTask3 RunCnt,%d,",TaskRunCnt);
+		TaskRunCnt++;
+		vTaskDelay(3000);
+	}
+}
+
+uint8_t Usr_Create_Task3(void)
+{
+	uint8_t TaskNbr = 0;
+	// Create Task2;
+	Task3_TaskHanle = NULL;
+	Task3_TaskHanle = xTaskCreateStatic(
+		Usr_Task3_Func,
+		TASK3_NAME,
+		TASK3_STACK_SIZE,
+		Task3_Para_Ptr,
+		TASK3_PROORITY,
+		Task3_Stack,
+		&Task3_StaticTCB
+	);
+	
+	if(Task3_TaskHanle != NULL)
+	{
+		TaskNbr++;
+	}
+
+	return TaskNbr;
+}
+// About Task3, End;
+
+// About TaskLed, Begin;
+#define 	TASK_LED_NAME	"TASK_LED_NAME"
+#define 	TASK_LED_STACK_SIZE	(128)
+uint8_t 	*Task_Led_Para_Ptr	= NULL;
+#define		TASK_LED_PROORITY	(10)
+StackType_t 	Task_Led_Stack[TASK_LED_STACK_SIZE];
+TaskHandle_t	Task_Led_TaskHanle = NULL;
+StaticTask_t	Task_Led_StaticTCB;
+
+uint8_t i=0;
+
+
+void Usr_Task_Led_Func(void *ptr)
+{
+	static uint8_t TaskRunCnt = 0;
+	ptr = ptr;
+	
+	printf("\nTask_Led Startup. ");
+
+	Usr_Led_Init();
+	
+	Usr_Key_Init();
+	
+	while(1)
+	{
+		printf("\nTask_Led RunCnt,%d,",TaskRunCnt);
+		TaskRunCnt++;
+
+		#if(1) // Led process;
+		for(i=0;i<DEF_LED_NBRMAX;i++)
+		{
+			LedSt[i].keeptime++;
+			Usr_Led_Process(i);
+		}
+		#endif
+		
+		#if(LWBTN_CFG_GET_STATE_MODE == LWBTN_GET_STATE_MODE_MANUAL)
+		if(1 == btn1_get_state())
+		{
+			lwbtn_set_btn_state(&btns[0], 1);
+		}
+		else
+		{
+			lwbtn_set_btn_state(&btns[0], 0);
+		}
+		if(1 == btn2_get_state())
+		{
+			lwbtn_set_btn_state(&btns[1], 1);
+		}
+		else
+		{
+			lwbtn_set_btn_state(&btns[1], 0);
+		}
+		if(1 == btn3_get_state())
+		{
+			lwbtn_set_btn_state(&btns[2], 1);
+		}
+		else
+		{
+			lwbtn_set_btn_state(&btns[2], 0);
+		}
+		#endif
+		
+		vTaskDelay(10);
+	}
+}
+
+uint8_t Usr_Create_Task_Led(void)
+{
+	uint8_t TaskNbr = 0;
+	// Create Task_Led;
+	Task_Led_TaskHanle = NULL;
+	Task_Led_TaskHanle = xTaskCreateStatic(
+		Usr_Task_Led_Func,
+		TASK_LED_NAME,
+		TASK_LED_STACK_SIZE,
+		Task_Led_Para_Ptr,
+		TASK_LED_PROORITY,
+		Task_Led_Stack,
+		&Task_Led_StaticTCB
+	);
+	
+	if(Task_Led_TaskHanle != NULL)
+	{
+		TaskNbr++;
+	}
+
+	return TaskNbr;
+}
+// About TaskLed, End;
+
+
+
+#endif
+
+
+

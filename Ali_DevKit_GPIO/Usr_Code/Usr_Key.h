@@ -33,6 +33,7 @@ void Usr_Key_Init(void);
 void Usr_Key_Main(void);
 
 
+void Usr_Key_Proc1(void);
 
 
 #endif

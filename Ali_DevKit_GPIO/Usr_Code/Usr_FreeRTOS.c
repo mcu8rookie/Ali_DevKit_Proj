@@ -21,6 +21,9 @@
 
 void vApplicationStackOverflowHook( TaskHandle_t xTask, char * pcTaskName )
 {
+	
+	printf("\nStackOverflowHool,\t%p,\t%s, ",xTask,pcTaskName);
+	
 	while(1)
 	{
 		
