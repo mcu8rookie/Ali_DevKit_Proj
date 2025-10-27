@@ -18,16 +18,11 @@
 #include "Usr_AppTask.h"
 #include "Usr_Lcd.h"
 
+
+
 void Usr_Task_Init(void)
 {
 	DebugPtr = &DebugVar;
-	
-	Usr_Create_Task1();
-	Usr_Create_Task2();
-	Usr_Create_Task3();
-	Usr_Create_Task_Led();
-	Usr_Create_Task_Key();
-	Usr_Create_Task_Lcd();
 	
 	#if 1
 	Usr_Led_Init();
@@ -37,6 +32,16 @@ void Usr_Task_Init(void)
 	//Usr_Lcd_Init();
 	printf("\nBoard Name: AliOS Things Developer Kit.\n");
 	#endif
+	
+	Usr_Create_Task1();
+	Usr_Create_Task2();
+	Usr_Create_Task3();
+	Usr_Create_Task_Led();
+	Usr_Create_Task_Key();
+	Usr_Create_Task_Lcd();
+	
+	Usr_EventGroups_Init();
+	
 	
     vTaskStartScheduler();
 	

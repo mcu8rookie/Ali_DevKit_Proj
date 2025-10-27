@@ -14,6 +14,7 @@ uint8_t Usr_Create_Task_Key(void);
 
 uint8_t Usr_Create_Task_Lcd(void);
 
+void Usr_EventGroups_Init(void);
 
 #endif
 
