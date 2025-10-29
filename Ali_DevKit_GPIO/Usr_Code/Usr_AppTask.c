@@ -21,7 +21,13 @@
 
 #include "st7789.h"
 
+#include "event_groups.h"
+
+
 //#include "pic.h"
+
+#include "Usr_AppTask.h"
+#include "Usr_LvglTask.h"
 
 
 
@@ -40,7 +46,7 @@ StaticTask_t	Task1_StaticTCB;
 
 uint32_t Task1_RunCnt = 0;
 
-#include "event_groups.h"
+
 
 EventGroupHandle_t GroupHandle_Task_Ints_To_Task_Lcd = NULL;
 StaticEventGroup_t GroupStatic_Task_Ints_To_Task_Lcd;
@@ -74,7 +80,7 @@ void Usr_Task1_Func(void *ptr)
 		
 		printf("\nTask1 RunCnt,%d,",Task1_RunCnt);
 		
-		Task1_EvtBits = xEventGroupSetBits(GroupHandle_Task_Ints_To_Task_Lcd, 0x1);
+		Task1_EvtBits = xEventGroupSetBits(GroupHandle_Task_Ints_To_Task_Lcd, DEF_EVTFLG_TASK1);
 		printf("\tSet_EvtBits,0x%08X, TimeCnt,%d,",Task1_EvtBits,Usr_TickCounter0);
 		
 		vTaskDelay(1000);
@@ -137,7 +143,7 @@ void Usr_Task2_Func(void *ptr)
 		Task2_RunCnt++;
 		printf("\nTask2 RunCnt,%d,",Task2_RunCnt);
 		
-		Task2_EvtBits = xEventGroupSetBits(GroupHandle_Task_Ints_To_Task_Lcd, 0x2);
+		Task2_EvtBits = xEventGroupSetBits(GroupHandle_Task_Ints_To_Task_Lcd, DEF_EVTFLG_TASK2);
 		printf("\tSet_EvtBits,0x%08X, TimeCnt, %d,",Task2_EvtBits,Usr_TickCounter0);
 		
 		vTaskDelay(2000);
@@ -200,7 +206,7 @@ void Usr_Task3_Func(void *ptr)
 		Task3_RunCnt++;
 		printf("\nTask3 RunCnt,%d,",Task3_RunCnt);
 		
-		Task3_EvtBits = xEventGroupSetBits(GroupHandle_Task_Ints_To_Task_Lcd, 0x4);
+		Task3_EvtBits = xEventGroupSetBits(GroupHandle_Task_Ints_To_Task_Lcd, DEF_EVTFLG_TASK3);
 		printf("\tSet_EvtBits,0x%08X, TimeCnt, %d,",Task3_EvtBits,Usr_TickCounter0);
 		
 		vTaskDelay(4000);
@@ -339,7 +345,7 @@ void Usr_Task_Key_Func(void *ptr)
 		Task_Key_RunCnt++;
 		printf("\nTask_Key RunCnt,%d,",Task_Key_RunCnt);
 		
-		Task_Key_EvtBits = xEventGroupSetBits(GroupHandle_Task_Ints_To_Task_Lcd, 0x10);
+		Task_Key_EvtBits = xEventGroupSetBits(GroupHandle_Task_Ints_To_Task_Lcd, DEF_EVTFLG_KEY);
 		printf("\tSet_EvtBits,0x%08X, TimeCnt, %d,",Task_Key_EvtBits,Usr_TickCounter0);
 		
 		vTaskDelay(8000);
@@ -396,6 +402,8 @@ extern uint8_t gImage_1[];
 #define DEF_TASK5_LCD_FUNC	1
 #define DEF_TASK6_LCD_FUNC	1
 
+#define DEF_TASK7_LCD_FUNC	1
+
 uint32_t Task_Lcd_RunCnt = 0;
 
 void Usr_Task_Lcd_Func(void *ptr)
@@ -435,6 +443,10 @@ void Usr_Task_Lcd_Func(void *ptr)
 	LCD_ShowString(0,100,"T  Lcd",RED,WHITE,16,0);
 	#endif
 	
+	#if(DEF_TASK7_LCD_FUNC==1)
+	LCD_ShowString(0,120,"T LVGL",RED,WHITE,16,0);
+	#endif
+	
 	while(1)
 	{
 		Task_Lcd_RunCnt++;
@@ -443,7 +455,7 @@ void Usr_Task_Lcd_Func(void *ptr)
 		
 		//Task_Lcd_EvtBits = xEventGroupGetBits(GroupHandle_Task_Ints_To_Task_Lcd);
 		Task_Lcd_EvtBits = xEventGroupWaitBits( GroupHandle_Task_Ints_To_Task_Lcd,
-                                     0x17,
+                                     0x97,
                                      pdTRUE,
                                      pdFALSE,
                                      portMAX_DELAY );
@@ -457,29 +469,29 @@ void Usr_Task_Lcd_Func(void *ptr)
 		//xEventGroupClearBits(GroupHandle_Task_Ints_To_Task_Lcd,Task_Lcd_EvtBits);
 		
 		#if(DEF_TASK1_LCD_FUNC==1)
-		if((Task_Lcd_EvtBits&0x01)!=0)
+		if((Task_Lcd_EvtBits&DEF_EVTFLG_TASK1)!=0)
 		{
 			LCD_ShowIntNum(160,0,Task1_RunCnt,4,RED,WHITE,16);
 			
-			Task_Lcd_EvtBits &= ~(0x1);
+			Task_Lcd_EvtBits &= ~(DEF_EVTFLG_TASK1);
 		}
 		#endif
 		
 		#if(DEF_TASK2_LCD_FUNC == 1)
-		if((Task_Lcd_EvtBits&0x02)!=0)
+		if((Task_Lcd_EvtBits&DEF_EVTFLG_TASK2)!=0)
 		{
 			LCD_ShowIntNum(100,20,Task2_RunCnt,4,RED,WHITE,16);
 
-			Task_Lcd_EvtBits &= ~(0x2);
+			Task_Lcd_EvtBits &= ~(DEF_EVTFLG_TASK2);
 		}
 		#endif
 		
 		#if(DEF_TASK3_LCD_FUNC==1)
-		if((Task_Lcd_EvtBits&0x04)!=0)
+		if((Task_Lcd_EvtBits&DEF_EVTFLG_TASK3)!=0)
 		{
 			LCD_ShowIntNum(100,40,Task3_RunCnt,4,RED,WHITE,16);
 			
-			Task_Lcd_EvtBits &= ~(0x4);
+			Task_Lcd_EvtBits &= ~(DEF_EVTFLG_TASK3);
 		}
 		#endif
 		
@@ -488,15 +500,23 @@ void Usr_Task_Lcd_Func(void *ptr)
 		#endif
 		
 		#if(DEF_TASK5_LCD_FUNC==1)
-		if(Task_Lcd_EvtBits&0x10!=0)
+		if((Task_Lcd_EvtBits&DEF_EVTFLG_KEY)!=0)
 		{
 			LCD_ShowIntNum(100,80,Task_Key_RunCnt,4,RED,WHITE,16);
-			Task_Lcd_EvtBits &= ~(0x10);
+			Task_Lcd_EvtBits &= ~(DEF_EVTFLG_KEY);
 		}
 		#endif
 		
 		#if(DEF_TASK6_LCD_FUNC==1)
 		LCD_ShowIntNum(100,100,Task_Lcd_RunCnt,4,RED,WHITE,16);
+		#endif
+		
+		#if(DEF_TASK7_LCD_FUNC==1)
+		if((Task_Lcd_EvtBits&DEF_EVTFLG_LVGL)!=0)
+		{
+			LCD_ShowIntNum(100,120,Task_Lvgl_RunCnt,4,RED,WHITE,16);
+			Task_Lcd_EvtBits &= ~(DEF_EVTFLG_LVGL);
+		}
 		#endif
 		
 		#if 0

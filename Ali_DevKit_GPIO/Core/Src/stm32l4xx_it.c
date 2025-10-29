@@ -217,7 +217,6 @@ void SysTick_Handler(void)
 	Usr_TickHandler();
 	#endif
 	
-	
 	//(defined(DEF_OS_TYPE)&&(DEF_OS_TYPE==OS_TYPE_FREERTOS))
 	#if 1
 	extern void xPortSysTickHandler( void );
@@ -226,6 +225,11 @@ void SysTick_Handler(void)
 	{
 		xPortSysTickHandler();
 	}
+	#endif
+	
+	#if 1
+	#include "lv_hal_tick.h"
+	lv_tick_inc(1);
 	#endif
   	
   /* USER CODE END SysTick_IRQn 1 */

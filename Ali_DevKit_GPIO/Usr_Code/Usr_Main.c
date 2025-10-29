@@ -20,10 +20,12 @@ void Usr_InitSetup(void)
 	
 	#if(defined(DEF_OS_TYPE)&&(DEF_OS_TYPE==OS_TYPE_NONE))
 	Usr_Led_Init();
-	Usr_Key_Init();
+	//Usr_Key_Init();
 	Usr_Uart_Init();
 	Usr_Timer_Init();
-	Usr_Lcd_Init();
+	//Usr_Lcd_Init();
+	Usr_Lvgl_Init();
+	
 	printf("\nBoard Name: AliOS Things Developer Kit.\n");
 	#endif
 	
@@ -38,18 +40,26 @@ void Usr_InitSetup(void)
 
 void Usr_MainLoop(void)
 {
+	static uint8_t RunCnt = 0;
 	
 	#if(defined(DEF_OS_TYPE)&&(DEF_OS_TYPE==OS_TYPE_NONE))
 	
 	if(Flg_EvtMs_1 == 1)
 	{
+		RunCnt++;
 		Usr_Led_Main();
 		Usr_Key_Main();
 		Usr_Uart_Main();
 		Usr_Timer_Main();
-		Usr_Lcd_Main();
+		//Usr_Lcd_Main();
 		
 		Flg_EvtMs_1 = 0;
+		
+		if(RunCnt>=5)
+		{
+			Usr_Lvgl_Main();
+			RunCnt = 0;
+		}
 	}
 
 	#endif

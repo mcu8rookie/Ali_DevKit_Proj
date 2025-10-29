@@ -69,6 +69,10 @@ uint8_t btn3_get_state(void)
 
 lwbtn_evt_fn ptr_btn1_func;
 
+uint8_t Usr_Flg_Key1 = 0;
+uint8_t Usr_Flg_Key2 = 0;
+uint8_t Usr_Flg_Key3 = 0;
+
 void btn1_evt_fn(struct lwbtn* lwobj, struct lwbtn_btn* btn, lwbtn_evt_t evt)
 {
 	lwobj = lwobj;
@@ -90,6 +94,8 @@ void btn1_evt_fn(struct lwbtn* lwobj, struct lwbtn_btn* btn, lwbtn_evt_t evt)
 				Usr_LedSt_Set(1, DEF_LED_MODE_CONST_OFF, 1000, 1000);
 				Usr_LedSt_Set(2, DEF_LED_MODE_CONST_OFF, 1000, 1000);
 				#endif
+
+				Usr_Flg_Key1 = 1;
 			}
 			break;
 			
@@ -110,6 +116,8 @@ void btn1_evt_fn(struct lwbtn* lwobj, struct lwbtn_btn* btn, lwbtn_evt_t evt)
 				Usr_LedSt_Set(1, DEF_LED_MODE_CONST_OFF, 1000, 1000);
 				Usr_LedSt_Set(2, DEF_LED_MODE_CONST_OFF, 1000, 1000);
 				#endif
+
+				Usr_Flg_Key1 = 0;
 			}
 			break;
 			
@@ -151,6 +159,8 @@ void btn1_evt_fn(struct lwbtn* lwobj, struct lwbtn_btn* btn, lwbtn_evt_t evt)
 				Usr_LedSt_Set(1, DEF_LED_MODE_CONST_ON, 1000, 1000);
 				Usr_LedSt_Set(2, DEF_LED_MODE_CONST_OFF, 1000, 1000);
 				#endif
+
+				Usr_Flg_Key2 = 1;
 			}
 			break;
 			
@@ -171,7 +181,8 @@ void btn1_evt_fn(struct lwbtn* lwobj, struct lwbtn_btn* btn, lwbtn_evt_t evt)
 				Usr_LedSt_Set(1, DEF_LED_MODE_CONST_OFF, 1000, 1000);
 				Usr_LedSt_Set(2, DEF_LED_MODE_CONST_OFF, 1000, 1000);
 				#endif
-				
+
+				Usr_Flg_Key2 = 0;
 			}
 			break;
 			
@@ -212,6 +223,8 @@ void btn1_evt_fn(struct lwbtn* lwobj, struct lwbtn_btn* btn, lwbtn_evt_t evt)
 				Usr_LedSt_Set(1, DEF_LED_MODE_CONST_OFF, 1000, 1000);
 				Usr_LedSt_Set(2, DEF_LED_MODE_CONST_ON, 1000, 1000);
 				#endif
+
+				Usr_Flg_Key3 = 1;
 			}
 			break;
 			
@@ -232,6 +245,8 @@ void btn1_evt_fn(struct lwbtn* lwobj, struct lwbtn_btn* btn, lwbtn_evt_t evt)
 				Usr_LedSt_Set(1, DEF_LED_MODE_CONST_OFF, 1000, 1000);
 				Usr_LedSt_Set(2, DEF_LED_MODE_CONST_OFF, 1000, 1000);
 				#endif
+				
+				Usr_Flg_Key3 = 0;
 			}
 			break;
 			

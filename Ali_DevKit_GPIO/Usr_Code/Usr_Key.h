@@ -26,6 +26,10 @@ extern uint8_t Flg_Evt_Key1;
 extern uint8_t Flg_Evt_Key2;
 extern uint8_t Flg_Evt_Key3;
 
+extern uint8_t Usr_Flg_Key1;
+extern uint8_t Usr_Flg_Key2;
+extern uint8_t Usr_Flg_Key3;
+
 
 void Usr_Key_Init(void);
 

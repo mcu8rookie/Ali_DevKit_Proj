@@ -119,7 +119,7 @@ void Usr_Lcd_Init(void)
 	//LCD_Fill(0,0,LCD_W,LCD_H,WHITE);
 	//LCD_Fill(0,0,LCD_W,LCD_H,RED);
 	//LCD_Fill(0,0,LCD_W,LCD_H,BLUE);
-	LCD_Fill(0,0,LCD_W,LCD_H,BLACK);
+	//LCD_Fill(0,0,LCD_W,LCD_H,BLACK);
 	
 	printf("\ninit finished!\n");
 
