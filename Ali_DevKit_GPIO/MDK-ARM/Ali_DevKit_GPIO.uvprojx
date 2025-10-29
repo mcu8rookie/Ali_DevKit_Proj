@@ -341,7 +341,7 @@
               <MiscControls></MiscControls>
               <Define>USE_HAL_DRIVER,STM32L496xx,LV_LVGL_H_INCLUDE_SIMPLE</Define>
               <Undefine></Undefine>
-              <IncludePath>../Core/Inc;../Drivers/STM32L4xx_HAL_Driver/Inc;../Drivers/STM32L4xx_HAL_Driver/Inc/Legacy;../Drivers/CMSIS/Device/ST/STM32L4xx/Include;../Drivers/CMSIS/Include;../Usr_Code;../Usr_Code/lwbtn/src/include/;../Usr_Code/lwbtn/src/include/lwbtn;../Usr_Code/FreeRTOS-Kernel;../Usr_Code/FreeRTOS-Kernel/include;../Usr_Code/FreeRTOS-Kernel/portable/Keil/ARM_CM4F;../Usr_Code/LibST7789;..\Usr_Code\lvgl-release-v8.3;..\Usr_Code\lvgl-release-v8.3\examples\porting;..\Usr_Code\lvgl-release-v8.3\src;..\Usr_Code\lvgl-release-v8.3\src\hal</IncludePath>
+              <IncludePath>../Core/Inc;../Drivers/STM32L4xx_HAL_Driver/Inc;../Drivers/STM32L4xx_HAL_Driver/Inc/Legacy;../Drivers/CMSIS/Device/ST/STM32L4xx/Include;../Drivers/CMSIS/Include;../Usr_Code;../Usr_Code/lwbtn/src/include/;../Usr_Code/lwbtn/src/include/lwbtn;../Usr_Code/FreeRTOS-Kernel;../Usr_Code/FreeRTOS-Kernel/include;../Usr_Code/FreeRTOS-Kernel/portable/Keil/ARM_CM4F;../Usr_Code/LibST7789;..\Usr_Code\lvgl-release-v8.3;..\Usr_Code\lvgl-release-v8.3\examples\porting;..\Usr_Code\lvgl-release-v8.3\src;..\Usr_Code\lvgl-release-v8.3\src\hal;..\Usr_Code\GuiGuider;..\Usr_Code\GuiGuider\custom;..\Usr_Code\GuiGuider\generated\guider_customer_fonts;..\Usr_Code\GuiGuider\generated\guider_fonts;..\Usr_Code\GuiGuider\generated\images;..\Usr_Code\GuiGuider\generated</IncludePath>
             </VariousControls>
           </Cads>
           <Aads>
@@ -2184,6 +2184,41 @@
               <FileName>Usr_Lvgl.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\Usr_Code\Usr_Lvgl.c</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>GuiGuider</GroupName>
+          <Files>
+            <File>
+              <FileName>events_init.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Usr_Code\GuiGuider\generated\events_init.c</FilePath>
+            </File>
+            <File>
+              <FileName>gui_guider.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Usr_Code\GuiGuider\generated\gui_guider.c</FilePath>
+            </File>
+            <File>
+              <FileName>setup_scr_screen.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Usr_Code\GuiGuider\generated\setup_scr_screen.c</FilePath>
+            </File>
+            <File>
+              <FileName>widgets_init.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Usr_Code\GuiGuider\generated\widgets_init.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_font_montserratMedium_16.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Usr_Code\GuiGuider\generated\guider_fonts\lv_font_montserratMedium_16.c</FilePath>
+            </File>
+            <File>
+              <FileName>custom.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Usr_Code\GuiGuider\custom\custom.c</FilePath>
             </File>
           </Files>
         </Group>

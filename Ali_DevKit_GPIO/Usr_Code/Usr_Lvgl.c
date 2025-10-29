@@ -26,6 +26,12 @@
 #include "Usr_Lvgl.h"
 
 
+#if 1
+#include "gui_guider.h"
+#include "events_init.h"
+
+lv_ui guider_ui;
+#endif
 
 void Usr_Lvgl_Init(void)
 {
@@ -35,7 +41,7 @@ void Usr_Lvgl_Init(void)
 	lv_port_disp_init();
 	lv_port_indev_init();
 	
-	#if 0
+	#if 1
 	lv_obj_t *label1 = lv_label_create(lv_scr_act());
 	lv_label_set_text(label1,"LVGL_Label Demo\n123456789");
 	//lv_obj_center(label1);
@@ -69,7 +75,7 @@ void Usr_Lvgl_Init(void)
 	lv_led_off(Led1_Obj);
 	#endif
 
-	#if 1
+	#if 0
 	//void lv_100ask_demo_course_2_1_1(void)
 	{
 	    lv_obj_t * obj = lv_obj_create(lv_scr_act());
@@ -81,6 +87,14 @@ void Usr_Lvgl_Init(void)
 	    lv_label_set_text(label, "Hello, LVGL!");
 	    lv_obj_align(label, LV_ALIGN_CENTER, 0, 0);
 	}
+	#endif
+	
+	#if 0
+	#include "gui_guider.h"
+	#include "events_init.h"
+	
+	setup_ui(&guider_ui);
+	events_init(&guider_ui);
 	#endif
 }
 

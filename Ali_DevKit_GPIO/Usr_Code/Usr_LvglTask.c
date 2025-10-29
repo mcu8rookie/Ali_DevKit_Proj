@@ -55,13 +55,13 @@ void Usr_Task_Lvgl_Func(void *ptr)
 	lv_port_disp_init();
 	lv_port_indev_init();
 	
-	#if 1
+	#if 0
 	lv_obj_t *checkbox_obj = lv_checkbox_create(lv_scr_act());
 	lv_obj_set_size(checkbox_obj,160,30);
 	lv_obj_align(checkbox_obj,LV_ALIGN_CENTER,0,0);
 	#endif
 	
-	#if 1
+	#if 0
 	
 	//void lv_100ask_demo_course_2_1_1(void)
 	{
@@ -74,6 +74,16 @@ void Usr_Task_Lvgl_Func(void *ptr)
 	    lv_label_set_text(label, "Hello, LVGL!");
 	    lv_obj_align(label, LV_ALIGN_CENTER, 0, 0);
 	}
+	#endif
+	
+	
+	#if 1
+	#include "gui_guider.h"
+	#include "events_init.h"
+	extern lv_ui guider_ui;
+	
+	setup_ui(&guider_ui);
+	events_init(&guider_ui);
 	#endif
 	
 	while(1)
@@ -129,7 +139,8 @@ uint8_t Usr_Create_Task_Lvgl(void)
 
 
 
-#endif
+
+#endif
 
 
 
