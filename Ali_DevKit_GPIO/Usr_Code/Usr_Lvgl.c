@@ -41,7 +41,7 @@ void Usr_Lvgl_Init(void)
 	lv_port_disp_init();
 	lv_port_indev_init();
 	
-	#if 1
+	#if 0
 	lv_obj_t *label1 = lv_label_create(lv_scr_act());
 	lv_label_set_text(label1,"LVGL_Label Demo\n123456789");
 	//lv_obj_center(label1);
@@ -89,7 +89,7 @@ void Usr_Lvgl_Init(void)
 	}
 	#endif
 	
-	#if 0
+	#if 1
 	#include "gui_guider.h"
 	#include "events_init.h"
 	

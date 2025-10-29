@@ -183,10 +183,19 @@ void lv_port_indev_init(void)
     indev_button = lv_indev_drv_register(&indev_drv);
 	
     /*Assign buttons to points on the screen*/
+    #if 0
     static const lv_point_t btn_points[2] = {
         {10, 10},   /*Button 0 -> x:10; y:10*/
         {40, 100},  /*Button 1 -> x:40; y:100*/
     };
+    #endif
+    #if 1
+    static const lv_point_t btn_points[3] = {
+        {50,25},
+        {120,120},
+        {190,215},
+    };
+    #endif
     lv_indev_set_button_points(indev_button, btn_points);
 }
 
