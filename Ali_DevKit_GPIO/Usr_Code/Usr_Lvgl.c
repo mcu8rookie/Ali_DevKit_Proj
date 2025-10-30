@@ -30,6 +30,8 @@
 #include "gui_guider.h"
 #include "events_init.h"
 
+#include "lv_event.h"
+
 lv_ui guider_ui;
 #endif
 
@@ -90,9 +92,6 @@ void Usr_Lvgl_Init(void)
 	#endif
 	
 	#if 1
-	#include "gui_guider.h"
-	#include "events_init.h"
-	
 	setup_ui(&guider_ui);
 	events_init(&guider_ui);
 	#endif
@@ -111,6 +110,127 @@ void Usr_Lvgl_Main(void)
 }
 
 
+
+uint8_t btntxt[9] = {'B','u','t','t','o','n','_','0',0};
+
+void Usr_Btn1_Callback(lv_event_t *evt)
+{	
+	static uint8_t nbr = 0;
+	
+	lv_obj_t *btn = NULL;
+	
+	lv_event_code_t code = lv_event_get_code(evt);
+	btn = lv_event_get_target(evt);
+	
+    switch (code) 
+	{
+	    case LV_EVENT_CLICKED:
+	    {
+	        /*Lilu_Note This should add some code for Btn1 clicked.*/
+	        break;
+	    }
+	    case LV_EVENT_RELEASED:
+	    {
+	        /*Lilu_Note: This should add some code for btn1 released.*/
+
+	        nbr++;
+			if(nbr == 10)
+			{
+				nbr = 0;
+			}
+			btntxt[5] = 1+'0';
+			btntxt[7] = nbr+'0';
+			
+	    	lv_label_set_text((&guider_ui)->screen_btn_1_label,btntxt);
+	    	
+			printf("\n");
+	    	printf(btntxt);
+	        break;
+	    }
+	    default:
+	        break;
+	}
+}
+
+void Usr_Btn2_Callback(lv_event_t *evt)
+{	
+	static uint8_t nbr = 0;
+	
+	lv_obj_t *btn = NULL;
+
+	lv_event_code_t code = lv_event_get_code(evt);
+	btn = lv_event_get_target(evt);
+	
+	switch (code) 
+	{
+		case LV_EVENT_CLICKED:
+		{
+			/*Lilu_Note This should add some code for Btn1 clicked.*/
+			break;
+		}
+		case LV_EVENT_RELEASED:
+		{
+			/*Lilu_Note: This should add some code for btn1 released.*/
+
+			nbr++;
+			if(nbr == 10)
+			{
+				nbr = 0;
+			}
+			btntxt[5] = 2+'0';
+			btntxt[7] = nbr+'0';
+			
+			lv_label_set_text((&guider_ui)->screen_btn_2_label,btntxt);
+			//disp_enable_update();
+			printf("\n");
+			printf(btntxt);
+			break;
+		}
+		default:
+			break;
+	}
+}
+
+
+
+void Usr_Btn3_Callback(lv_event_t *evt)
+{	
+	static uint8_t nbr = 0;
+	
+	lv_obj_t *btn = NULL;
+
+	lv_event_code_t code = lv_event_get_code(evt);
+	btn = lv_event_get_target(evt);
+	
+	switch (code) 
+	{
+		case LV_EVENT_CLICKED:
+		{
+			/*Lilu_Note This should add some code for Btn1 clicked.*/
+			break;
+		}
+		case LV_EVENT_RELEASED:
+		{
+			/*Lilu_Note: This should add some code for btn1 released.*/
+
+			nbr++;
+			if(nbr == 10)
+			{
+				nbr = 0;
+			}
+			btntxt[5] = 3+'0';
+			btntxt[7] = nbr+'0';
+			
+			lv_label_set_text((&guider_ui)->screen_btn_3_label,btntxt);
+			
+			printf("\n");
+			printf(btntxt);
+			break;
+		}
+		default:
+			break;
+	}
+}
 
 
 

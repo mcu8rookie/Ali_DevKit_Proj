@@ -11,6 +11,9 @@
 #include <stdio.h>
 #include "lvgl.h"
 
+#include "Usr_Config.h"
+#include "Usr_Lvgl.h"
+
 #if LV_USE_GUIDER_SIMULATOR && LV_USE_FREEMASTER
 #include "freemaster_client.h"
 #endif
@@ -19,5 +22,8 @@
 
 void events_init(lv_ui *ui)
 {
-
+	lv_obj_add_event_cb(ui->screen_btn_1, Usr_Btn1_Callback, LV_EVENT_RELEASED, NULL);
+	lv_obj_add_event_cb(ui->screen_btn_2, Usr_Btn2_Callback, LV_EVENT_RELEASED, NULL);
+	lv_obj_add_event_cb(ui->screen_btn_3, Usr_Btn3_Callback, LV_EVENT_ALL, NULL);
+	
 }

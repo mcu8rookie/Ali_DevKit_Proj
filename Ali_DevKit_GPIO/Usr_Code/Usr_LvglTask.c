@@ -90,15 +90,15 @@ void Usr_Task_Lvgl_Func(void *ptr)
 	{
 		Task_Lvgl_RunCnt++;
 		
-		printf("\nTask Lvgl RunCnt,%d,",Task_Lvgl_RunCnt);
+		//printf("\nTask Lvgl RunCnt,%d,",Task_Lvgl_RunCnt);
 		
 		//Task_Lvgl_EvtBits = xEventGroupSetBits(GroupHandle_Task_Ints_To_Task_Lcd, DEF_EVTFLG_LVGL);
 		//printf("\tSet_EvtBits,0x%08X, TimeCnt,%d,",Task_Lvgl_EvtBits,Usr_TickCounter0);
 		
 		//vTaskDelay(1000);
-
+		
 		lv_timer_handler();
-
+		
 		vTaskDelay(5);
 		
 	}
